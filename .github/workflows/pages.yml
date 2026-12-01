@@ -54,6 +54,8 @@ jobs:
             if echo "$artifacts" | jq -e --arg id "$ARTIFACT_ID" --arg name "$ARTIFACT_NAME" \
               '[.artifacts[] | select((.id | tostring) == $id and .name == $name and .expired == false)] | length == 1' > /dev/null; then
               echo "Pages artifact $ARTIFACT_NAME is available."
+              echo "Waiting for deploy-pages artifact metadata to propagate."
+              sleep 20
               exit 0
             fi
             echo "Pages artifact not yet available (attempt $attempt/12)."

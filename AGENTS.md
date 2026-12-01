@@ -16,7 +16,7 @@ The initial implementation exists: root `index.html` is the GoFamExplore home, w
 - Provide consistent navigation among GoFamExplore, Truck, and Carl. Keep navigation usable at phone widths; do not hide the only way to reach an area on small screens.
 - Keep an Events link in the top navigation on every page, targeting `index.html#events`. Account for the sticky header when scrolling to the section.
 - Keep the Instagram link `https://www.instagram.com/gofamexplore/` visible in the top navigation on every page, labeled `Instagram @gofamexplore`, and preserve its `noopener noreferrer` external-link protection.
-- Carl's page also links to `https://www.instagram.com/carlfoiling/`. Keep this Carl-specific link immediately above his Instagram preview. Use Instagram's official individual post/reel embed mechanism rather than an unofficial profile-feed scraper. Keep a designed local fallback card visible if Instagram blocks the iframe.
+- Carl's page also links to `https://www.instagram.com/carlfoiling/`. Keep the Instagram section immediately below "About Carl," with this Carl-specific link immediately above the preview. Use Instagram's official individual post/reel embed mechanism rather than an unofficial profile-feed scraper. Keep a designed local fallback card visible if Instagram blocks the iframe.
 - Use `assets/GoFamExplore_script_logo_vinyl.svg` as the linked website logo in the top navigation on every page. Keep meaningful alt text and preserve the responsive logo sizing in `styles.css`.
 - Travel destinations, hosted-event descriptions, and truck model/build/specification details must come from the user or an existing reliable project source. Never invent facts. Mark missing details as pending or ask the user.
 - The root `events/` directory contains event images. The verified pair `weekly kids and family meetup in la ventana.txt` and `.png` describes a family/kids wingfoil meetup at Playa Central Launch Spot every Friday at 4:00 PM, followed by a kids dance party at 6:30 PM with DJ EquisBoquis. Treat the text file as authoritative. `Kids Downwind Thursdays Adventure.png` is another hosted event, every Thursday at 2:00 PM, as confirmed by the user.
@@ -66,7 +66,7 @@ Current Carl facts confirmed by the user on 2026-12-01:
 - Carl Gomes is 11 years old, was born in NYC, started riding in Cabarete, Dominican Republic, and developed his jibes and tacks in Florida, USA. He has competed for 2 years and is now a multiple-event winner.
 - Competition highlights: 2026 Cortez Crown — Amateur Winner; 2026 Bridge of the Gods — Amateur Winner; Baja Big Air — Wing Category Winner; Lighthouse 1000 — Downwinder Participant; Grom Fest 2025 — First Competition.
 - He is currently landing Palaus, Raleys, 360s, Front Flips, Double Palaus, and Palau 360s. He is working on 720s and backflips, with a goal to land both at Grom Fest 2026.
-- His current setup is Armstrong + Duotone.
+- His current setup is Duotone + Armstrong. Board: Armstrong WING FG34. Foilset: Duotone D/LAB with POP650 with 160 Stab. Link the brand names to `https://www.duotonesports.com/` and `https://www.armstrongfoils.com/`.
 - Approved partnership themes are the family's authentic adventure story, youth inspiration/progression, social content and brand visibility, event participation/representation, and dedicated family support.
 
 Existing visual conventions include an ink/white/gold palette, responsive layouts, and a max-width content wrapper. Preserve the design system's useful contrast and responsive navigation.

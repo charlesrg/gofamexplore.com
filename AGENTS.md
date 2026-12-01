@@ -51,7 +51,7 @@ Existing visual conventions include an ink/white/gold palette, responsive layout
 ## Publishing
 
 - GitHub Pages serves `gofamexplore.com` using `.github/workflows/pages.yml`. The workflow runs on pushes to `main`, manual dispatch, the `gofamreact-updated` repository dispatch, and a daily schedule. It checks out `charlesrg/gofamreact` into `gofamreact/` and publishes it alongside this site at `/gofamreact`.
-- If a deployment fails, inspect the Actions run and verify the live site and relevant assets after a successful deployment. One run uploaded its Pages artifact but the deploy step could not find it; rerunning that same run then found duplicate artifact names. A fresh manual workflow dispatch successfully deployed the same commit.
+- If a deployment fails, inspect the Actions run and verify the live site and relevant assets after a successful deployment. Previously, a run uploaded its Pages artifact but the deploy step could not find it; rerunning that same run then found duplicate artifact names. The workflow now uses an attempt-specific artifact name and waits for the uploaded artifact to appear in the GitHub API before deploying.
 - Use a local HTTP server when testing the site, because the home page fetches its photo manifest. Leaflet and OpenStreetMap tiles require internet access.
 
 ## Working And Verification Rules

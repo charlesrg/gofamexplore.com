@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?><kml xmlns="http://www.opengis.net/kml/2.2" xmlns:gx="http://www.google.com/kml/ext/2.2" xmlns:kml="http://www.opengis.net/kml/2.2" xmlns:atom="http://www.w3.org/2005/Atom"><Document><name>2026-10-13T17:59:02.000Z</name>
+<Placemark>
+<gx:Track>
+
+<when>2026-10-13T17:59:02.000Z</when>
+<gx:coord>-121.68950966666668 38.11553983333333 0.0</gx:coord>
+
+<when>2026-10-13T17:59:13.000Z</when>
+<gx:coord>-121.6900575 38.115516 26.9</gx:coord>
+
+<when>2026-10-13T17:59:24.000Z</when>
+<gx:coord>-121.69013233333332 38.11550533333333 19.5</gx:coord>
+
+<when>2026-10-13T17:59:46.000Z</when>
+<gx:coord>-121.690188 38.115484 10.8</gx:coord>
+
+<when>2026-10-13T18:00:19.000Z</when>
+<gx:coord>-121.69024566666667 38.11547483333333 1.4</gx:coord>
+</gx:Track>
+</Placemark></Document></kml>

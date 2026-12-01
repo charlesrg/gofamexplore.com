@@ -1,30 +1,118 @@
 {
   "source": "assets/family/travels/pictures/",
-  "generatedFrom": "Embedded EXIF GPSInfo and DateTime fields",
+  "generatedFrom": "Embedded EXIF GPSInfo and DateTime fields in loose JPEG files",
   "photos": [
     {
+      "file": "assets/family/travels/pictures/dji_fly_20251220_094802_0162_1766250368053_photo.jpg",
+      "preview": "assets/family/travels/previews/dji-fly-20251220-094802-0162-1766250368053-photo-d44a21c60b.jpg",
+      "latitude": 26.89427117,
+      "longitude": -111.94740339,
+      "captured": "2025-12-21T00:48:02",
+      "alt": "Travel photo captured 2025-12-21T00:48:02"
+    },
+    {
+      "file": "assets/family/travels/pictures/IMG_0070.JPEG",
+      "preview": "assets/family/travels/previews/img-0070-95ddb6cb7f.jpg",
+      "latitude": 37.72737222,
+      "longitude": -119.54354722,
+      "captured": "2026-10-15T15:45:50",
+      "alt": "Travel photo captured 2026-10-15T15:45:50"
+    },
+    {
+      "file": "assets/family/travels/pictures/IMG_0174.JPEG",
+      "preview": "assets/family/travels/previews/img-0174-83d0cf3133.jpg",
+      "latitude": 37.72329444,
+      "longitude": -119.58448889,
+      "captured": "2026-10-16T13:29:22",
+      "alt": "Travel photo captured 2026-10-16T13:29:22"
+    },
+    {
+      "file": "assets/family/travels/pictures/IMG_0181.JPEG",
+      "preview": "assets/family/travels/previews/img-0181-1b85971830.jpg",
+      "latitude": 37.72326944,
+      "longitude": -119.58435833,
+      "captured": "2026-10-16T13:30:23",
+      "alt": "Travel photo captured 2026-10-16T13:30:23"
+    },
+    {
+      "file": "assets/family/travels/pictures/IMG_0203.JPEG",
+      "preview": "assets/family/travels/previews/img-0203-3e49a178f3.jpg",
+      "latitude": 37.71988333,
+      "longitude": -119.595025,
+      "captured": "2026-10-16T14:19:16",
+      "alt": "Travel photo captured 2026-10-16T14:19:16"
+    },
+    {
       "file": "assets/family/travels/pictures/IMG_4106.JPEG",
-      "latitude": 24.6273056,
-      "longitude": -82.8720333,
-      "captured": "2025:10:12 10:32:17"
+      "preview": "assets/family/travels/previews/img-4106-eaa783bd78.jpg",
+      "latitude": 24.62730556,
+      "longitude": -82.87203333,
+      "captured": "2025-10-12T10:32:17",
+      "alt": "Travel photo captured 2025-10-12T10:32:17"
+    },
+    {
+      "file": "assets/family/travels/pictures/IMG_7401.JPEG",
+      "preview": "assets/family/travels/previews/img-7401-40cd5f79d6.jpg",
+      "latitude": 36.41483333,
+      "longitude": -114.55715278,
+      "captured": "2026-05-12T09:37:14",
+      "alt": "Travel photo captured 2026-05-12T09:37:14"
+    },
+    {
+      "file": "assets/family/travels/pictures/IMG_7407.JPEG",
+      "preview": "assets/family/travels/previews/img-7407-f6010ec55a.jpg",
+      "latitude": 36.41483333,
+      "longitude": -114.55715278,
+      "captured": "2026-05-12T09:38:00",
+      "alt": "Travel photo captured 2026-05-12T09:38:00"
+    },
+    {
+      "file": "assets/family/travels/pictures/IMG_7454.JPEG",
+      "preview": "assets/family/travels/previews/img-7454-a88d2f3d49.jpg",
+      "latitude": 36.41689167,
+      "longitude": -114.55076667,
+      "captured": "2026-05-12T09:51:39",
+      "alt": "Travel photo captured 2026-05-12T09:51:39"
     },
     {
       "file": "assets/family/travels/pictures/IMG_7957.JPEG",
-      "latitude": 37.6224222,
-      "longitude": -112.1663972,
-      "captured": "2026:05:20 18:30:11"
+      "preview": "assets/family/travels/previews/img-7957-17d137cb4a.jpg",
+      "latitude": 37.62242222,
+      "longitude": -112.16639722,
+      "captured": "2026-05-20T18:30:11",
+      "alt": "Travel photo captured 2026-05-20T18:30:11"
+    },
+    {
+      "file": "assets/family/travels/pictures/IMG_8957.JPEG",
+      "preview": "assets/family/travels/previews/img-8957-1c47760a1a.jpg",
+      "latitude": 45.71575278,
+      "longitude": -121.51332222,
+      "captured": "2026-08-21T19:08:14",
+      "alt": "Travel photo captured 2026-08-21T19:08:14"
+    },
+    {
+      "file": "assets/family/travels/pictures/IMG_8982.JPEG",
+      "preview": "assets/family/travels/previews/img-8982-9c46a7ee0a.jpg",
+      "latitude": 45.71575278,
+      "longitude": -121.51332778,
+      "captured": "2026-08-21T19:09:52",
+      "alt": "Travel photo captured 2026-08-21T19:09:52"
     },
     {
       "file": "assets/family/travels/pictures/IMG_9538.JPEG",
-      "latitude": 41.3735861,
-      "longitude": -124.0135944,
-      "captured": "2026:09:23 16:58:17"
+      "preview": "assets/family/travels/previews/img-9538-ea0797bcba.jpg",
+      "latitude": 41.37358611,
+      "longitude": -124.01359444,
+      "captured": "2026-09-23T16:58:17",
+      "alt": "Travel photo captured 2026-09-23T16:58:17"
     },
     {
       "file": "assets/family/travels/pictures/IMG_9585.JPEG",
-      "latitude": 41.3737528,
+      "preview": "assets/family/travels/previews/img-9585-2e457a29cb.jpg",
+      "latitude": 41.37375278,
       "longitude": -124.01355,
-      "captured": "2026:09:23 17:43:36"
+      "captured": "2026-09-23T17:43:36",
+      "alt": "Travel photo captured 2026-09-23T17:43:36"
     }
   ]
 }

@@ -45,6 +45,22 @@ img { max-width: 100%; display: block; }
 .map-shell { overflow: hidden; border: 1px solid var(--line); border-radius: 8px; background: var(--white); }
 #map { min-height: 430px; }
 .map-note { padding: 14px 18px; color: var(--muted); font: .9rem 'Trebuchet MS', sans-serif; }
+.map-status-error { color: #8b2323; font-weight: 700; }
+.leaflet-tooltip, .leaflet-popup-content { font-family: 'Trebuchet MS', sans-serif; }
+.travel-route-popup strong { color: var(--ink); font-size: 1rem; }
+.travel-route-popup p { margin: 6px 0 0; color: var(--muted); font-size: .82rem; line-height: 1.4; }
+.travel-photo-marker, .travel-photo-cluster-marker { border: 0; background: transparent; }
+.travel-photo-marker:focus-visible, .travel-photo-cluster-marker:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; border-radius: 50%; }
+.travel-photo-pin { display: block; width: 48px; height: 48px; overflow: hidden; border: 3px solid var(--white); border-radius: 50% 50% 50% 8px; background: var(--gold); box-shadow: 0 3px 12px rgba(23, 33, 43, .38); transform: rotate(-45deg); }
+.travel-photo-pin img { width: 100%; height: 100%; object-fit: cover; transform: rotate(45deg) scale(1.35); }
+.travel-photo-popup-link { display: grid; gap: 8px; color: var(--ink); text-decoration: none; }
+.travel-photo-popup-link img { width: 240px; height: 180px; max-width: 100%; object-fit: cover; border-radius: 4px; }
+.travel-photo-popup-link span { color: var(--teal); font: 700 .78rem 'Trebuchet MS', sans-serif; }
+.travel-photo-cluster { position: relative; display: block; width: 62px; height: 54px; border: 3px solid var(--white); border-radius: 50%; background: var(--white); box-shadow: 0 3px 14px rgba(23, 33, 43, .32); }
+.travel-photo-cluster-previews { display: flex; width: 100%; height: 100%; overflow: hidden; border-radius: 50%; }
+.travel-photo-cluster-previews img { width: 34px; height: 100%; margin-left: -14px; object-fit: cover; }
+.travel-photo-cluster-previews img:first-child { margin-left: 0; }
+.travel-photo-cluster-count { position: absolute; right: -8px; bottom: -5px; min-width: 25px; padding: 3px 6px; border: 2px solid var(--white); border-radius: 999px; color: var(--white); background: var(--teal); font: 800 .75rem 'Trebuchet MS', sans-serif; text-align: center; }
 .gallery { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
 .gallery img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 6px; }
 .lightbox[hidden] { display: none; }
@@ -63,5 +79,8 @@ img { max-width: 100%; display: block; }
   .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .section { padding: 52px 0; }
   #events { scroll-margin-top: 220px; }
+  #map { min-height: 360px; }
+  .leaflet-popup-content { margin: 12px; }
+  .travel-photo-popup-link img { width: min(220px, 66vw); height: min(165px, 50vw); }
   .lightbox { padding: 18px; }
 }

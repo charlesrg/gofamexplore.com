@@ -6,7 +6,7 @@ Read this guide before changing the website, galleries, travel map, or content. 
 
 This repository is a static website for the GoFamExplore family. The intended experience must work on desktop and smartphone screens. Keep implementation static HTML, CSS, and JavaScript unless the user asks to change that constraint. Prefer the existing visual language and local assets over introducing a framework or replacing the design wholesale.
 
-The initial implementation exists: root `index.html` is the GoFamExplore home, with shared `styles.css` and separate `truck.html` and `carl.html` pages. The home page reads a local photo manifest and displays individual map markers; route display, marker clustering, and full Carl content migration are still pending. The truck page has photos and a build-details placeholder.
+The initial implementation exists: root `index.html` is the GoFamExplore home, with shared `styles.css` and separate `truck.html` and `carl.html` pages. The home page reads generated local route/photo data, draws travel routes, clusters geotagged photo markers, and supports preview/full-size image interactions. Full Carl content migration is still pending. The truck page has photos and a build-details placeholder.
 
 ## Confirmed Site Structure
 
@@ -19,20 +19,28 @@ The initial implementation exists: root `index.html` is the GoFamExplore home, w
 - Use `assets/GoFamExplore_script_logo_vinyl.svg` as the linked website logo in the top navigation on every page. Keep meaningful alt text and preserve the responsive logo sizing in `styles.css`.
 - Travel destinations, hosted-event descriptions, and truck model/build/specification details must come from the user or an existing reliable project source. Never invent facts. Mark missing details as pending or ask the user.
 - The root `events/` directory contains event images. The verified pair `weekly kids and family meetup in la ventana.txt` and `.png` describes a family/kids wingfoil meetup at Playa Central Launch Spot every Friday at 4:00 PM, followed by a kids dance party at 6:30 PM with DJ EquisBoquis. Treat the text file as authoritative. `Kids Downwind Thursdays Adventure.png` is another hosted event, every Thursday at 2:00 PM, as confirmed by the user.
-- The verified travel-photo manifest is `assets/family/travels/photo-manifest.json`. It records EXIF GPS coordinates for four inventoried travel JPEGs: `IMG_4106.JPEG` at 24.6273056,-82.8720333; `IMG_7957.JPEG` at 37.6224222,-112.1663972; `IMG_9538.JPEG` at 41.3735861,-124.0135944; and `IMG_9585.JPEG` at 41.3737528,-124.0135500. Keep coordinates tied to the source filenames and do not replace them with inferred names. Additional travel photos and GPS files have been added to the working tree; they have not yet been incorporated into the manifest or map.
+- The generated travel-photo manifest is `assets/family/travels/photo-manifest.json`. It records EXIF GPS coordinates, capture times, original file paths, and generated preview paths for loose JPEG files under `assets/family/travels/pictures/`. Coordinates must stay tied to the source filenames and must not be replaced with inferred names. Regenerate the manifest after photo additions instead of editing coordinates manually.
 
 ## Travel Map Requirements
 
 - The GoFamExplore home will show a map limited to North America, with the family's GPS tracks drawn on it.
 - Use Leaflet with online OpenStreetMap tiles as the agreed direction. Keep required OpenStreetMap attribution visible. The basemap requires an internet connection; route and photo source data should remain local to the site.
-- The current map in `index.html` uses Leaflet and OpenStreetMap tiles, loads `photo-manifest.json`, and creates individual photo markers with popup previews linked to `lightbox.js`. It does not yet draw routes, restrict map navigation to North America, or cluster markers.
+- The map in `index.html` uses `travel-map.js`, Leaflet, Leaflet.markercluster, and OpenStreetMap tiles. It loads `routes.geojson` plus `photo-manifest.json`, draws deduplicated routes, restricts navigation to North America, clusters nearby photos, opens previews on marker hover or keyboard activation, and opens original images through `lightbox.js`.
 - Travel GPS sources are under `assets/family/travels/gpslogger/`. The folder contains date-named `.gpx`, `.kml`, and `.zip` files; some dates have multiple formats. There is also a `gpslogger_test.xml` test artifact, not a track to display.
-- Use GPX, KML, and GPX content inside ZIP archives as candidate route sources. Same-date filenames do not prove that files are duplicates. Compare their timestamps and route geometry before deduplicating; retain distinct segments even if recorded on the same date.
+- Use GPX, KML, and GPX content inside ZIP archives as candidate route sources. Same-date filenames do not prove that files are duplicates. The generator requires overlapping timestamp windows and at least 98% bidirectional sampled-point coverage within 10 meters before deduplicating; retain distinct segments even if recorded on the same date.
 - Keep original GPS files unchanged. If map rendering or payload size becomes a problem, generate separate optimized display data by simplifying points or grouping tracks. Never replace the source files with simplified output.
 - Track locations should be displayed as recorded per the current user decision. Do not silently mask, trim, fuzz, or otherwise alter route locations. Be clear that published tracks expose the recorded route; ask before changing that behavior.
 - Travel photos are stored under `assets/family/travels/pictures/`. Use embedded GPS/EXIF metadata for map placement. Only geotagged photos appear on the map; photos without location metadata may still appear in the gallery.
-- Cluster nearby photo markers into mini previews. Clicking a cluster should zoom in and reveal its photos; clicking a photo preview should open a larger image. Make these controls keyboard-accessible and provide meaningful accessible names.
+- Cluster nearby photo markers into mini previews. Clicking or keyboard-activating a cluster should zoom in and reveal its photos; clicking a photo preview should open a larger image. Keep these controls keyboard-accessible and provide meaningful accessible names.
 - Because this is a static site, do not rely on server directory listing at runtime. Generate or maintain an explicit local manifest/GeoJSON for map routes and geotagged photos, and document how it is refreshed when source assets change.
+
+### Refreshing Travel Map Data
+
+1. Install the generator dependency with `python -m pip install -r requirements.txt`.
+2. From the repository root, run `python scripts\build_travel_map.py` on Windows (or `python scripts/build_travel_map.py` on other systems).
+3. Commit the regenerated `assets\family\travels\routes.geojson`, `assets\family\travels\photo-manifest.json`, and generated previews under `assets\family\travels\previews\` together with source changes.
+
+The script parses loose `.gpx`/`.kml` files plus GPX members inside GPS ZIP archives. It scans top-level and nested loose JPEG/JPG images for EXIF GPS metadata and intentionally ignores image ZIP archives. It never modifies original GPS or image files. Empty and single-point exports are reported and omitted; malformed sources are only recovered when complete track points can be extracted, and recovered routes are marked as partial in GeoJSON.
 
 ## Asset And Gallery Practices
 
@@ -69,4 +77,4 @@ Existing visual conventions include an ink/white/gold palette, responsive layout
 - Additional details and dates for events GoFamExplore hosts beyond the confirmed Friday and Thursday weekly events.
 - Truck model, specifications, build stages, and technical details.
 - Any preferred names/descriptions for map stops or GPS recordings beyond their date-based filenames.
-- Text extraction from `assets/truck/Portfolio.pdf`; check metadata on additional travel photos before updating `assets/family/travels/photo-manifest.json`.
+- Text extraction from `assets/truck/Portfolio.pdf`; rerun the travel map generator after additional GPS/photo sources are added.

@@ -52,6 +52,9 @@
     if (feature.properties.sourcePartial) {
       details.textContent += '. This route uses complete points recovered from a truncated source.';
     }
+    if (feature.properties.displayBreakCount || feature.properties.omittedPointCount) {
+      details.textContent += ` ${feature.properties.displayBreakCount} unsafe connection${feature.properties.displayBreakCount === 1 ? '' : 's'} and ${feature.properties.omittedPointCount} isolated GPS point${feature.properties.omittedPointCount === 1 ? '' : 's'} excluded from the displayed path.`;
+    }
     container.className = 'travel-route-popup';
     container.append(title, details);
     return container;

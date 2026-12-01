@@ -64,7 +64,7 @@ img { max-width: 100%; display: block; }
 .gallery { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
 .gallery img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 6px; }
 .lightbox[hidden] { display: none; }
-.lightbox { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; padding: 32px; background: rgba(13, 23, 30, .88); cursor: zoom-out; }
+.lightbox { position: fixed; inset: 0; z-index: 2000; display: grid; place-items: center; padding: 32px; background: rgba(13, 23, 30, .88); cursor: zoom-out; }
 .lightbox-image { max-width: min(1100px, 94vw); max-height: 88vh; width: auto; height: auto; object-fit: contain; border-radius: 6px; box-shadow: 0 20px 70px rgba(0, 0, 0, .45); }
 .lightbox-close { position: absolute; top: 18px; right: 22px; width: 44px; height: 44px; border: 0; border-radius: 50%; color: var(--white); background: rgba(255, 255, 255, .14); font: 2rem/1 Georgia, serif; cursor: pointer; }
 .lightbox-close:hover { background: rgba(255, 255, 255, .28); }

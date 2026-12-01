@@ -148,6 +148,116 @@ class RouteDeduplicationTests(unittest.TestCase):
         self.assertEqual(duplicate_count, 0)
 
 
+class RouteSanitizationTests(unittest.TestCase):
+    def test_splits_long_jump_but_keeps_valid_sections(self):
+        route = build_travel_map.Route(
+            name="jump",
+            points=[
+                build_travel_map.TrackPoint(-95.0000, 29.0000),
+                build_travel_map.TrackPoint(-95.0010, 29.0000),
+                build_travel_map.TrackPoint(-90.0000, 29.0000),
+                build_travel_map.TrackPoint(-90.0010, 29.0000),
+            ],
+            source="jump.gpx",
+            source_format="gpx",
+        )
+
+        sanitized = build_travel_map.sanitize_route(route)
+
+        self.assertEqual(len(sanitized.display_segments), 2)
+        self.assertEqual(len(sanitized.display_breaks), 1)
+        self.assertEqual(sanitized.display_breaks[0]["reasons"], ["distance"])
+        self.assertEqual(sanitized.omitted_points, [])
+
+    def test_splits_speed_spike_under_distance_threshold(self):
+        route = build_travel_map.parse_gpx(
+            b"""\
+<gpx xmlns="http://www.topografix.com/GPX/1/1">
+  <trk><trkseg>
+    <trkpt lat="29.0" lon="-95.0"><time>2026-01-01T10:00:00Z</time></trkpt>
+    <trkpt lat="29.0" lon="-94.995"><time>2026-01-01T10:00:01Z</time></trkpt>
+  </trkseg></trk>
+</gpx>
+""",
+            "speed.gpx",
+        )[0]
+
+        sanitized = build_travel_map.sanitize_route(route)
+
+        self.assertEqual(len(sanitized.display_segments), 0)
+        self.assertEqual(len(sanitized.display_breaks), 1)
+        self.assertIn("speed", sanitized.display_breaks[0]["reasons"])
+
+    def test_omits_point_isolated_between_jumps(self):
+        route = build_travel_map.Route(
+            name="isolated",
+            points=[
+                build_travel_map.TrackPoint(-95.0000, 29.0000),
+                build_travel_map.TrackPoint(-95.0010, 29.0000),
+                build_travel_map.TrackPoint(-81.0000, 29.0000),
+                build_travel_map.TrackPoint(-95.0020, 29.0000),
+                build_travel_map.TrackPoint(-95.0030, 29.0000),
+            ],
+            source="isolated.gpx",
+            source_format="gpx",
+        )
+
+        sanitized = build_travel_map.sanitize_route(route)
+
+        self.assertEqual(sanitized.omitted_points[0]["index"], 2)
+        self.assertEqual(len(sanitized.detected_jumps), 2)
+        self.assertEqual(len(sanitized.points), 4)
+        self.assertEqual(len(sanitized.display_segments), 1)
+
+    def test_reports_non_positive_timestamps(self):
+        route = build_travel_map.parse_gpx(
+            b"""\
+<gpx xmlns="http://www.topografix.com/GPX/1/1">
+  <trk><trkseg>
+    <trkpt lat="29.0" lon="-95.0"><time>2026-01-02T10:00:00Z</time></trkpt>
+    <trkpt lat="29.0" lon="-95.001"><time>2026-01-01T10:00:00Z</time></trkpt>
+  </trkseg></trk>
+</gpx>
+""",
+            "backwards.gpx",
+        )[0]
+
+        sanitized = build_travel_map.sanitize_route(route)
+
+        self.assertEqual(len(sanitized.time_issues), 1)
+        self.assertEqual(sanitized.time_issues[0]["reason"], "non-positive-time")
+        self.assertEqual(len(sanitized.display_segments), 1)
+
+    def test_reports_long_timestamp_gap_and_uses_dominant_window(self):
+        route = build_travel_map.parse_gpx(
+            b"""\
+<gpx xmlns="http://www.topografix.com/GPX/1/1">
+  <trk><trkseg>
+    <trkpt lat="29.0" lon="-95.0"><time>2024-01-01T10:00:00Z</time></trkpt>
+    <trkpt lat="29.0" lon="-95.001"><time>2026-01-01T10:00:00Z</time></trkpt>
+    <trkpt lat="29.0" lon="-95.002"><time>2026-01-01T10:01:00Z</time></trkpt>
+  </trkseg></trk>
+</gpx>
+""",
+            "old-time.gpx",
+        )[0]
+
+        sanitized = build_travel_map.sanitize_route(route)
+
+        self.assertEqual(len(sanitized.time_issues), 1)
+        self.assertEqual(
+            sanitized.time_issues[0]["reason"], "timestamp-gap-over-24h"
+        )
+        self.assertEqual(
+            sanitized.start_time.isoformat(),
+            "2026-01-01T10:00:00+00:00",
+        )
+        self.assertEqual(
+            sanitized.end_time.isoformat(),
+            "2026-01-01T10:01:00+00:00",
+        )
+
+
 class PhotoAndOutputTests(unittest.TestCase):
     def test_generates_preview_only_for_geotagged_photo(self):
         with tempfile.TemporaryDirectory() as temporary:
@@ -172,21 +282,27 @@ class PhotoAndOutputTests(unittest.TestCase):
             self.assertTrue(any("plain.jpeg" in value for value in omitted))
 
     def test_writes_geojson_and_photo_manifest_schemas(self):
-        route = build_travel_map.parse_gpx(GPX, "sample.gpx")[0]
+        route = build_travel_map.sanitize_route(
+            build_travel_map.parse_gpx(GPX, "sample.gpx")[0]
+        )
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
             route_output = root / "routes.geojson"
+            analysis_output = root / "route-analysis.json"
             photo_output = root / "photo-manifest.json"
             build_travel_map.write_routes([route], route_output)
+            build_travel_map.write_analysis([route], analysis_output)
             build_travel_map.write_photos([], photo_output)
 
             route_data = json.loads(route_output.read_text(encoding="utf-8"))
+            analysis_data = json.loads(analysis_output.read_text(encoding="utf-8"))
             photo_data = json.loads(photo_output.read_text(encoding="utf-8"))
 
         self.assertEqual(route_data["type"], "FeatureCollection")
         self.assertEqual(
-            route_data["features"][0]["geometry"]["type"], "LineString"
+            route_data["features"][0]["geometry"]["type"], "MultiLineString"
         )
+        self.assertEqual(analysis_data["summary"]["sourceRoutesAnalyzed"], 1)
         self.assertEqual(photo_data["photos"], [])
 
 

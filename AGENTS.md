@@ -25,9 +25,12 @@ The initial implementation exists: root `index.html` is the GoFamExplore home, w
 
 - The GoFamExplore home will show a map limited to North America, with the family's GPS tracks drawn on it.
 - Use Leaflet with online OpenStreetMap tiles as the agreed direction. Keep required OpenStreetMap attribution visible. The basemap requires an internet connection; route and photo source data should remain local to the site.
-- The map in `index.html` uses `travel-map.js`, Leaflet, Leaflet.markercluster, and OpenStreetMap tiles. It loads `routes.geojson` plus `photo-manifest.json`, draws deduplicated routes, restricts navigation to North America, clusters nearby photos, opens previews on marker hover or keyboard activation, and opens original images through `lightbox.js`.
+- The map in `index.html` uses `travel-map.js`, Leaflet, Leaflet.markercluster, and OpenStreetMap tiles. It loads `routes.geojson` plus `photo-manifest.json`, draws cleaned and deduplicated route segments, restricts navigation to North America, clusters nearby photos, opens previews on marker hover or keyboard activation, and opens original images through `lightbox.js`.
 - Travel GPS sources are under `assets/family/travels/gpslogger/`. The folder contains date-named `.gpx`, `.kml`, and `.zip` files; some dates have multiple formats. There is also a `gpslogger_test.xml` test artifact, not a track to display.
 - Use GPX, KML, and GPX content inside ZIP archives as candidate route sources. Same-date filenames do not prove that files are duplicates. The generator requires overlapping timestamp windows and at least 98% bidirectional sampled-point coverage within 10 meters before deduplicating; retain distinct segments even if recorded on the same date.
+- Split generated display geometry when a consecutive-point edge is more than 2 km or implies more than 150 km/h. Keep valid route sections on both sides of the gap; never connect across the unsafe edge.
+- Omit an isolated point from generated display geometry when both of its adjacent edges meet the jump rule. Record it in `route-analysis.json`; never remove or modify it in the original GPS file.
+- Treat negative, zero, or longer-than-24-hour elapsed GPS timestamps as diagnostic information. Derive route labels from the dominant timestamp cluster so an isolated old date cannot relabel an otherwise current route. Never silently interpolate timestamp gaps into a straight line.
 - Keep original GPS files unchanged. If map rendering or payload size becomes a problem, generate separate optimized display data by simplifying points or grouping tracks. Never replace the source files with simplified output.
 - Track locations should be displayed as recorded per the current user decision. Do not silently mask, trim, fuzz, or otherwise alter route locations. Be clear that published tracks expose the recorded route; ask before changing that behavior.
 - Travel photos are stored under `assets/family/travels/pictures/`. Use embedded GPS/EXIF metadata for map placement. Only geotagged photos appear on the map; photos without location metadata may still appear in the gallery.
@@ -38,15 +41,18 @@ The initial implementation exists: root `index.html` is the GoFamExplore home, w
 
 1. Install the generator dependency with `python -m pip install -r requirements.txt`.
 2. From the repository root, run `python scripts\build_travel_map.py` on Windows (or `python scripts/build_travel_map.py` on other systems).
-3. Commit the regenerated `assets\family\travels\routes.geojson`, `assets\family\travels\photo-manifest.json`, and generated previews under `assets\family\travels\previews\` together with source changes.
+3. Commit the regenerated `assets\family\travels\routes.geojson`, `assets\family\travels\route-analysis.json`, `assets\family\travels\photo-manifest.json`, and generated previews under `assets\family\travels\previews\` together with source changes.
 
 The script parses loose `.gpx`/`.kml` files plus GPX members inside GPS ZIP archives. It scans top-level and nested loose JPEG/JPG images for EXIF GPS metadata and intentionally ignores image ZIP archives. It never modifies original GPS or image files. Empty and single-point exports are reported and omitted; malformed sources are only recovered when complete track points can be extracted, and recovered routes are marked as partial in GeoJSON.
+
+`route-analysis.json` records every detected jump, display break, omitted isolated point, timestamp issue, and recurring jump coordinate. Use it to investigate future GPS logger artifacts after regeneration instead of editing generated route coordinates by hand.
 
 ## Asset And Gallery Practices
 
 - Preserve user-provided source assets. Do not delete or overwrite GPS logs, photos, or archives to remove duplicates; omit confirmed duplicates from generated display data instead.
 - Use descriptive, URL-safe filenames and relative paths for new web assets. Existing folder names and filenames may contain spaces or mixed case; match exact casing in references.
 - The current pages reference local image files and use `lightbox.js` for image previews. When migrating older content, extract any embedded base64 images to appropriate local files instead of copying data URLs into pages, and verify every image loads.
+- Keep the lightbox stacking level above Leaflet's marker, popup, tooltip, and control layers. The map uses Leaflet layers up to `z-index: 1000`; the lightbox currently uses `z-index: 2000`.
 - Inspect image metadata before assigning map locations. Do not infer a photo's GPS location from its filename or visual content.
 - Gallery photos should have useful alt text based on known content. Do not fabricate people, locations, or events that cannot be confirmed.
 

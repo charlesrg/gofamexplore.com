@@ -25,12 +25,16 @@ PICTURE_ROOT = TRAVEL_ROOT / "pictures"
 PREVIEW_ROOT = TRAVEL_ROOT / "previews"
 ROUTES_OUTPUT = TRAVEL_ROOT / "routes.geojson"
 PHOTO_OUTPUT = TRAVEL_ROOT / "photo-manifest.json"
+ANALYSIS_OUTPUT = TRAVEL_ROOT / "route-analysis.json"
 
 GPS_EXTENSIONS = {".jpg", ".jpeg"}
 DUPLICATE_DISTANCE_METERS = 10.0
 DUPLICATE_COVERAGE = 0.98
 EARTH_RADIUS_METERS = 6_371_000.0
 MAX_COMPARISON_POINTS = 300
+JUMP_DISTANCE_KM = 2.0
+JUMP_SPEED_KMH = 150.0
+TIMESTAMP_CLUSTER_GAP_SECONDS = 24 * 60 * 60
 TRKPT_PATTERN = re.compile(rb"<trkpt\b([^>]*)>(.*?)</trkpt>", re.DOTALL)
 
 
@@ -54,16 +58,22 @@ class Route:
     sources: list[str] = field(default_factory=list)
     duplicate_count: int = 0
     partial: bool = False
+    original_point_count: int = 0
+    display_segments: list[list[TrackPoint]] = field(default_factory=list)
+    detected_jumps: list[dict] = field(default_factory=list)
+    display_breaks: list[dict] = field(default_factory=list)
+    omitted_points: list[dict] = field(default_factory=list)
+    time_issues: list[dict] = field(default_factory=list)
 
     @property
     def start_time(self) -> datetime | None:
-        times = [point.time for point in self.points if point.time]
-        return min(times) if times else None
+        window = dominant_time_window(self.points)
+        return window[0] if window else None
 
     @property
     def end_time(self) -> datetime | None:
-        times = [point.time for point in self.points if point.time]
-        return max(times) if times else None
+        window = dominant_time_window(self.points)
+        return window[1] if window else None
 
     def all_sources(self) -> list[str]:
         return sorted(set([self.source, *self.sources]))
@@ -457,7 +467,178 @@ def iso_time(value: datetime | None) -> str | None:
     return value.isoformat().replace("+00:00", "Z") if value else None
 
 
+def dominant_time_window(
+    points: Iterable[TrackPoint],
+) -> tuple[datetime, datetime] | None:
+    times = sorted(point.time for point in points if point.time)
+    if not times:
+        return None
+    clusters: list[list[datetime]] = []
+    current = [times[0]]
+    for timestamp in times[1:]:
+        if (timestamp - current[-1]).total_seconds() <= TIMESTAMP_CLUSTER_GAP_SECONDS:
+            current.append(timestamp)
+        else:
+            clusters.append(current)
+            current = [timestamp]
+    clusters.append(current)
+    dominant = max(clusters, key=lambda cluster: (len(cluster), cluster[-1]))
+    return dominant[0], dominant[-1]
+
+
+def point_details(point: TrackPoint, index: int) -> dict:
+    return {
+        "index": index,
+        "latitude": point.latitude,
+        "longitude": point.longitude,
+        "time": iso_time(point.time),
+    }
+
+
+def jump_details(
+    from_index: int,
+    to_index: int,
+    from_point: TrackPoint,
+    to_point: TrackPoint,
+) -> dict | None:
+    distance_km = distance_meters(from_point, to_point) / 1000.0
+    elapsed_seconds = (
+        (to_point.time - from_point.time).total_seconds()
+        if from_point.time and to_point.time
+        else None
+    )
+    speed_kmh = (
+        distance_km * 3600.0 / elapsed_seconds
+        if elapsed_seconds is not None and elapsed_seconds > 0
+        else None
+    )
+    reasons = []
+    if distance_km > JUMP_DISTANCE_KM:
+        reasons.append("distance")
+    if speed_kmh is not None and speed_kmh > JUMP_SPEED_KMH:
+        reasons.append("speed")
+    if not reasons:
+        return None
+    return {
+        "from": point_details(from_point, from_index),
+        "to": point_details(to_point, to_index),
+        "distanceKm": round(distance_km, 6),
+        "elapsedSeconds": elapsed_seconds,
+        "speedKmh": round(speed_kmh, 3) if speed_kmh is not None else None,
+        "reasons": reasons,
+    }
+
+
+def time_issue(
+    from_index: int,
+    to_index: int,
+    from_point: TrackPoint,
+    to_point: TrackPoint,
+) -> dict | None:
+    if not from_point.time or not to_point.time:
+        return None
+    elapsed_seconds = (to_point.time - from_point.time).total_seconds()
+    if elapsed_seconds <= 0:
+        reason = "non-positive-time"
+    elif elapsed_seconds > TIMESTAMP_CLUSTER_GAP_SECONDS:
+        reason = "timestamp-gap-over-24h"
+    else:
+        return None
+    return {
+        "from": point_details(from_point, from_index),
+        "to": point_details(to_point, to_index),
+        "elapsedSeconds": elapsed_seconds,
+        "reason": reason,
+    }
+
+
+def sanitize_route(route: Route) -> Route:
+    indexed_points = list(enumerate(route.points))
+    route.original_point_count = len(indexed_points)
+    route.detected_jumps = []
+    route.display_breaks = []
+    route.omitted_points = []
+    route.time_issues = []
+
+    bad_edges: set[int] = set()
+    for edge_index, ((from_index, from_point), (to_index, to_point)) in enumerate(
+        zip(indexed_points, indexed_points[1:])
+    ):
+        issue = time_issue(from_index, to_index, from_point, to_point)
+        if issue:
+            route.time_issues.append(issue)
+        jump = jump_details(from_index, to_index, from_point, to_point)
+        if jump:
+            bad_edges.add(edge_index)
+            route.detected_jumps.append(jump)
+
+    omitted_indexes = {
+        point_index
+        for point_index in range(1, len(indexed_points) - 1)
+        if point_index - 1 in bad_edges and point_index in bad_edges
+    }
+    for point_index in sorted(omitted_indexes):
+        point = route.points[point_index]
+        route.omitted_points.append(
+            {
+                **point_details(point, point_index),
+                "incomingJump": next(
+                    jump
+                    for jump in route.detected_jumps
+                    if jump["to"]["index"] == point_index
+                ),
+                "outgoingJump": next(
+                    jump
+                    for jump in route.detected_jumps
+                    if jump["from"]["index"] == point_index
+                ),
+                "reason": "isolated-between-jumps",
+            }
+        )
+
+    retained = [
+        indexed_point
+        for point_index, indexed_point in enumerate(indexed_points)
+        if point_index not in omitted_indexes
+    ]
+    route.points = [point for _, point in retained]
+    segments: list[list[TrackPoint]] = []
+    current_segment: list[TrackPoint] = []
+    for retained_index, (original_index, point) in enumerate(retained):
+        if not current_segment:
+            current_segment.append(point)
+            continue
+
+        previous_original_index, previous_point = retained[retained_index - 1]
+        jump = jump_details(
+            previous_original_index,
+            original_index,
+            previous_point,
+            point,
+        )
+        if jump:
+            route.display_breaks.append(
+                {**jump, "kind": "display-segment-break"}
+            )
+            if len(current_segment) >= 2:
+                segments.append(current_segment)
+            current_segment = [point]
+        else:
+            current_segment.append(point)
+
+    if len(current_segment) >= 2:
+        segments.append(current_segment)
+    route.display_segments = segments
+    return route
+
+
+def sanitize_routes(routes: Iterable[Route]) -> list[Route]:
+    return [sanitize_route(route) for route in routes]
+
+
 def route_feature(route: Route, index: int) -> dict:
+    segments = route.display_segments or [route.points]
+    rendered_point_count = sum(len(segment) for segment in segments)
     return {
         "type": "Feature",
         "id": f"route-{index:04d}",
@@ -465,15 +646,25 @@ def route_feature(route: Route, index: int) -> dict:
             "name": route.name,
             "startTime": iso_time(route.start_time),
             "endTime": iso_time(route.end_time),
-            "pointCount": len(route.points),
+            "pointCount": rendered_point_count,
+            "originalPointCount": route.original_point_count or len(route.points),
+            "segmentCount": len(segments),
+            "detectedJumpCount": len(route.detected_jumps),
+            "displayBreakCount": len(route.display_breaks),
+            "omittedPointCount": len(route.omitted_points),
             "sources": route.all_sources(),
             "duplicatesMerged": route.duplicate_count,
             "sourcePartial": route.partial,
         },
         "geometry": {
-            "type": "LineString",
+            "type": "MultiLineString",
             "coordinates": [
-                [point.longitude, point.latitude] for point in route.points
+                [
+                    [point.longitude, point.latitude]
+                    for point in segment
+                ]
+                for segment in segments
+                if len(segment) >= 2
             ],
         },
     }
@@ -488,10 +679,141 @@ def write_routes(routes: list[Route], output: Path) -> None:
             "pointCoverage": DUPLICATE_COVERAGE,
             "distanceMeters": DUPLICATE_DISTANCE_METERS,
         },
+        "jumpFiltering": {
+            "distanceKm": JUMP_DISTANCE_KM,
+            "speedKmh": JUMP_SPEED_KMH,
+            "timestampGapHours": TIMESTAMP_CLUSTER_GAP_SECONDS / 3600,
+            "isolatedPointsOmitted": True,
+        },
         "features": [route_feature(route, index) for index, route in enumerate(routes, 1)],
     }
     output.write_text(
         json.dumps(collection, ensure_ascii=True, separators=(",", ":")),
+        encoding="utf-8",
+    )
+
+
+def repeated_omitted_coordinates(routes: Iterable[Route]) -> list[dict]:
+    repeated: dict[tuple[float, float], list[dict]] = {}
+    for route in routes:
+        for omitted in route.omitted_points:
+            coordinate = (
+                round(omitted["latitude"], 5),
+                round(omitted["longitude"], 5),
+            )
+            repeated.setdefault(coordinate, []).append(
+                {
+                    "source": route.source,
+                    "route": route.name,
+                    "pointIndex": omitted["index"],
+                    "time": omitted["time"],
+                }
+            )
+    return [
+        {
+            "latitude": coordinate[0],
+            "longitude": coordinate[1],
+            "occurrences": sorted(
+                occurrences,
+                key=lambda item: (
+                    item["source"],
+                    item["route"],
+                    item["pointIndex"],
+                ),
+            ),
+        }
+        for coordinate, occurrences in sorted(
+            repeated.items(),
+            key=lambda item: (-len(item[1]), item[0]),
+        )
+        if len(occurrences) > 1
+    ]
+
+
+def repeated_jump_coordinates(routes: Iterable[Route]) -> list[dict]:
+    repeated: dict[tuple[float, float], list[dict]] = {}
+    for route in routes:
+        for jump in route.detected_jumps:
+            for endpoint in ("from", "to"):
+                point = jump[endpoint]
+                coordinate = (
+                    round(point["latitude"], 5),
+                    round(point["longitude"], 5),
+                )
+                repeated.setdefault(coordinate, []).append(
+                    {
+                        "source": route.source,
+                        "route": route.name,
+                        "pointIndex": point["index"],
+                        "time": point["time"],
+                    }
+                )
+    return [
+        {
+            "latitude": coordinate[0],
+            "longitude": coordinate[1],
+            "occurrences": sorted(
+                occurrences,
+                key=lambda item: (
+                    item["source"],
+                    item["route"],
+                    item["pointIndex"],
+                ),
+            ),
+        }
+        for coordinate, occurrences in sorted(
+            repeated.items(),
+            key=lambda item: (-len(item[1]), item[0]),
+        )
+        if len(occurrences) > 1
+    ]
+
+
+def write_analysis(routes: list[Route], output: Path) -> None:
+    affected_routes = [
+        route
+        for route in routes
+        if route.detected_jumps or route.time_issues
+    ]
+    report = {
+        "source": "assets/family/travels/gpslogger/",
+        "thresholds": {
+            "distanceKm": JUMP_DISTANCE_KM,
+            "speedKmh": JUMP_SPEED_KMH,
+            "timestampGapHours": TIMESTAMP_CLUSTER_GAP_SECONDS / 3600,
+        },
+        "summary": {
+            "sourceRoutesAnalyzed": len(routes),
+            "affectedSourceRoutes": len(affected_routes),
+            "detectedJumps": sum(len(route.detected_jumps) for route in routes),
+            "displayBreaks": sum(len(route.display_breaks) for route in routes),
+            "omittedIsolatedPoints": sum(
+                len(route.omitted_points) for route in routes
+            ),
+            "timeIssues": sum(len(route.time_issues) for route in routes),
+        },
+        "repeatedJumpCoordinates": repeated_jump_coordinates(routes),
+        "repeatedOmittedCoordinates": repeated_omitted_coordinates(routes),
+        "routes": [
+            {
+                "source": route.source,
+                "name": route.name,
+                "sourceFormat": route.source_format,
+                "originalPointCount": route.original_point_count,
+                "renderedPointCount": sum(
+                    len(segment) for segment in route.display_segments
+                ),
+                "segmentCount": len(route.display_segments),
+                "detectedJumps": route.detected_jumps,
+                "displayBreaks": route.display_breaks,
+                "omittedPoints": route.omitted_points,
+                "timeIssues": route.time_issues,
+            }
+            for route in affected_routes
+        ],
+    }
+    output.write_text(
+        json.dumps(report, ensure_ascii=True, indent=2) + "\n",
         encoding="utf-8",
     )
 
@@ -633,15 +955,29 @@ def write_photos(photos: list[dict], output: Path) -> None:
 
 
 def build(gps_root: Path, picture_root: Path, preview_root: Path) -> dict:
-    routes, skipped_sources = collect_routes(gps_root)
-    routes, duplicate_count = deduplicate_routes(routes)
+    source_routes, skipped_sources = collect_routes(gps_root)
+    analyzed_routes = sanitize_routes(source_routes)
+    renderable_routes = [
+        route for route in analyzed_routes if route.display_segments
+    ]
+    routes, duplicate_count = deduplicate_routes(renderable_routes)
     photos, omitted_photos = collect_photos(picture_root, preview_root)
     write_routes(routes, ROUTES_OUTPUT)
+    write_analysis(analyzed_routes, ANALYSIS_OUTPUT)
     write_photos(photos, PHOTO_OUTPUT)
     return {
-        "sourceRoutes": len(routes) + duplicate_count,
+        "sourceRoutes": len(analyzed_routes),
         "renderedRoutes": len(routes),
         "duplicatesMerged": duplicate_count,
+        "detectedJumps": sum(
+            len(route.detected_jumps) for route in analyzed_routes
+        ),
+        "displayBreaks": sum(
+            len(route.display_breaks) for route in analyzed_routes
+        ),
+        "omittedPoints": sum(
+            len(route.omitted_points) for route in analyzed_routes
+        ),
         "skippedSources": skipped_sources,
         "partialSources": sorted(
             {route.source for route in routes if route.partial}
@@ -669,6 +1005,8 @@ def main() -> int:
         "Generated travel map data: "
         f"{summary['renderedRoutes']} routes "
         f"({summary['duplicatesMerged']} duplicates merged), "
+        f"{summary['displayBreaks']} GPS jumps split, "
+        f"{summary['omittedPoints']} isolated points omitted, "
         f"{summary['photos']} geotagged photos."
     )
     for skipped in summary["skippedSources"]:

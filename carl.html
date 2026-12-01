@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Carl's wingfoil profile, gallery, events, and equipment setup.">
+  <meta name="description" content="Meet Carl Gomes, an 11-year-old wingfoiler, and explore his results, progression, gallery, and current setup.">
   <title>Carl | GoFamExplore</title>
   <link rel="stylesheet" href="styles.css">
 </head>
@@ -11,10 +11,61 @@
   <header class="site-header"><div class="wrap header-row"><a class="brand" href="index.html"><img src="assets/GoFamExplore_script_logo_vinyl.svg" alt="GoFamExplore home"></a><nav class="nav" aria-label="Primary"><a href="index.html">Home</a><a href="index.html#events">Events</a><a href="truck.html">Truck</a><a href="carl.html" aria-current="page">Carl</a><a href="https://www.instagram.com/gofamexplore/" target="_blank" rel="noopener noreferrer">Instagram @gofamexplore</a></nav></div></header>
   <main>
     <section class="hero"><div class="wrap"><p class="kicker">Wingfoil profile</p><h1>Carl</h1><p>Profile, portfolio photos, events, results, progression, and equipment setup in one place.</p></div></section>
+    <section class="section"><div class="wrap"><h2>About Carl</h2><p class="profile-copy">Carl Gomes is an 11-year-old wingfoiler born in NYC who started riding in Cabarete, DR and developed his jibes and tacks in Florida, USA. After only 2 years in the sport, he has already grown from a first-time competitor into a multiple-event winner. Backed by a family that follows the wind, Carl travels to ride, train, and compete while sharing the adventure along the way.</p></div></section>
+    <section class="section section-alt"><div class="wrap">
+      <h2>Competition Highlights</h2>
+      <ul class="result-list">
+        <li class="card"><strong>2026 Cortez Crown</strong><span>Amateur Winner</span></li>
+        <li class="card"><strong>2026 Bridge of the Gods</strong><span>Amateur Winner</span></li>
+        <li class="card"><strong>Baja Big Air</strong><span>Wing Category Winner</span></li>
+        <li class="card"><strong>Lighthouse 1000</strong><span>Downwinder Participant</span></li>
+        <li class="card"><strong>Grom Fest 2025</strong><span>First Competition</span></li>
+      </ul>
+    </div></section>
+    <section class="section"><div class="wrap">
+      <h2>Skills &amp; Progression</h2>
+      <div class="grid">
+        <article class="card"><h3>Currently landing</h3><p>Palaus, Raleys, 360s, Front Flips, Double Palaus, and Palau 360s.</p></article>
+        <article class="card"><h3>Working on</h3><p>720s and backflips.</p></article>
+        <article class="card"><h3>Goal</h3><p>Land a 720 and backflip at Grom Fest 2026.</p></article>
+      </div>
+    </div></section>
+    <section class="section section-alt"><div class="wrap">
+      <h2>Why Partner With Carl</h2>
+      <ul class="benefit-list">
+        <li>Authentic family adventure story</li>
+        <li>Youth inspiration and progression</li>
+        <li>Social content and brand visibility</li>
+        <li>Event participation and representation</li>
+        <li>Dedicated family support</li>
+      </ul>
+    </div></section>
+    <section class="section"><div class="wrap">
+      <h2>Current Setup</h2>
+      <div class="setup-card"><p>Riding <strong>Armstrong + Duotone</strong></p></div>
+    </div></section>
     <section class="section"><div class="wrap"><h2>Portfolio</h2><div class="gallery"><img data-lightbox src="assets/carl/carl jump.jpeg" alt="Carl wingfoiling in the air"><img data-lightbox src="assets/carl/carl railey.jpeg" alt="Carl performing a wingfoil move"><img data-lightbox src="assets/carl/IMG_8615.jpeg" alt="Carl wingfoil portfolio photo"></div></div></section>
-    <section class="section"><div class="wrap"><h2>Events and setup</h2><div class="pending">Carl's existing profile copy, competition results, and equipment details remain to be migrated from the original root page without changing factual claims.</div></div></section>
+    <section class="section instagram-section"><div class="wrap"><h2>Carl on Instagram</h2><div class="instagram-preview"><a class="instagram-profile-link" href="https://www.instagram.com/carlfoiling/" target="_blank" rel="noopener noreferrer">View @carlfoiling on Instagram</a><div class="instagram-embed-shell"><a class="instagram-fallback-card" href="https://www.instagram.com/carlfoiling/reel/DgQ2IPrh-Rq/" target="_blank" rel="noopener noreferrer"><img src="assets/carl/carl jump.jpeg" alt="Carl wingfoiling"><span>Watch Carl's featured Instagram reel</span></a><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/carlfoiling/reel/DgQ2IPrh-Rq/" data-instgrm-version="14"><a href="https://www.instagram.com/carlfoiling/reel/DgQ2IPrh-Rq/" target="_blank" rel="noopener noreferrer">View this reel from @carlfoiling on Instagram</a></blockquote></div></div></div></section>
   </main>
   <footer class="footer"><div class="wrap">GoFamExplore family travel and adventure.</div></footer>
   <script src="lightbox.js"></script>
+  <script async src="https://www.instagram.com/embed.js"></script>
+  <script>
+    (() => {
+      const shell = document.querySelector('.instagram-embed-shell');
+      if (!shell) return;
+      let checks = 0;
+      const timer = window.setInterval(() => {
+        const frame = shell.querySelector('iframe.instagram-media');
+        checks += 1;
+        if (frame && frame.getBoundingClientRect().height > 100) {
+          shell.classList.add('instagram-embed-loaded');
+          window.clearInterval(timer);
+        } else if (checks >= 40) {
+          window.clearInterval(timer);
+        }
+      }, 250);
+    })();
+  </script>
 </body>
 </html>

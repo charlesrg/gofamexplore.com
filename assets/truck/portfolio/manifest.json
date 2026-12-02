@@ -1,0 +1,1063 @@
+{
+  "source": "assets/truck/truck.pptx",
+  "source_sha256": "2cc22c059523926595b0ad6f589beb5e5f399796361b1711ab917b28c7b32879",
+  "slide_count": 28,
+  "asset_count": 29,
+  "assets": [
+    {
+      "slide": 6,
+      "image": 1,
+      "source_member": "ppt/media/image5.png",
+      "source_sha256": "2cea3d9b62c8fa1000badbac3e47a6c424416a939143bd7104fa318dd1c05cfb",
+      "file": "slide-06-01-original-specifications.webp",
+      "kind": "diagram",
+      "alt": "Original M1083 truck specification diagram",
+      "width": 1273,
+      "height": 454,
+      "bytes": 152628,
+      "sha256": "b77e9a5103ad90d2cafd24df719d33e74a7134c60d5d1599a71e537c14c78724"
+    },
+    {
+      "slide": 7,
+      "image": 1,
+      "source_member": "ppt/media/image16.png",
+      "source_sha256": "4fd4adc5e11865bc104ad39eed538dd34adbce02736894e582dc24b20eb2a1a8",
+      "file": "slide-07-01-before-military-truck.webp",
+      "kind": "photo",
+      "alt": "Original green military truck before conversion",
+      "width": 1295,
+      "height": 862,
+      "bytes": 150670,
+      "sha256": "3b58d03f69742340a341d74c2ca21911d63c32258f6b39807a39f9a50b93fee8"
+    },
+    {
+      "slide": 7,
+      "image": 2,
+      "source_member": "ppt/media/image17.png",
+      "source_sha256": "b8d131ed0943d6ac8e1c5561ab0893b0b7973633ce389b552506d86a594082e9",
+      "file": "slide-07-02-completed-truck-side.webp",
+      "kind": "photo",
+      "alt": "Completed expedition truck viewed from the side",
+      "width": 1145,
+      "height": 592,
+      "bytes": 70348,
+      "sha256": "c9d59e91932f577d86bc70f89cf426001795af56b232897aa50b97c802467212"
+    },
+    {
+      "slide": 7,
+      "image": 3,
+      "source_member": "ppt/media/image6.png",
+      "source_sha256": "5e98a06b36bf81745102d64a1099f269fc16647d4c3a2cdaadf9f7407077a888",
+      "file": "slide-07-03-completed-truck-rear-side.webp",
+      "kind": "photo",
+      "alt": "Completed expedition truck viewed from the rear side",
+      "width": 1265,
+      "height": 750,
+      "bytes": 67850,
+      "sha256": "be4e095a03802ca40a1289db75ef55bf6c03832d3a307133e8bbc81a6e8d8eab"
+    },
+    {
+      "slide": 7,
+      "image": 4,
+      "source_member": "ppt/media/image21.png",
+      "source_sha256": "b77968050e38e1b73e408436098fb263fc464b3d2d0f16489d554eb688314b0d",
+      "file": "slide-07-04-completed-truck-rear.webp",
+      "kind": "photo",
+      "alt": "Rear exterior of the completed expedition habitat",
+      "width": 1485,
+      "height": 1242,
+      "bytes": 80292,
+      "sha256": "1c73f8445abb6d294c4ad95af95cb2ff78c262be565f9cd01327b7e1f00f7782"
+    },
+    {
+      "slide": 7,
+      "image": 5,
+      "source_member": "ppt/media/image15.png",
+      "source_sha256": "45641ec4ea41a806ed2c2c2747fe82fcfc65b143d957b7ad62d809237f7df33d",
+      "file": "slide-07-05-original-cargo-truck-front.webp",
+      "kind": "photo",
+      "alt": "Original military cargo truck viewed from the front corner",
+      "width": 1960,
+      "height": 1517,
+      "bytes": 237850,
+      "sha256": "b920b27bb2c3c7073a7c0cc28d42516ba7d5225382d288360aace9d820ef445f"
+    },
+    {
+      "slide": 7,
+      "image": 6,
+      "source_member": "ppt/media/image7.png",
+      "source_sha256": "0623bce1a5adb6a0c336b9260d55f47b191943c1d7c42363f377627febb009a7",
+      "file": "slide-07-06-original-cargo-truck-angle.webp",
+      "kind": "photo",
+      "alt": "Original military cargo truck viewed at a second angle",
+      "width": 1935,
+      "height": 1480,
+      "bytes": 239712,
+      "sha256": "f9ac56783e2c1a2900ec33966ce6a6b1b75eea3d6ebfe0d391614cf09fab02ca"
+    },
+    {
+      "slide": 8,
+      "image": 1,
+      "source_member": "ppt/media/image24.png",
+      "source_sha256": "a7915fe07668106e334364d45bc843f785d1a7fa0f40b8b61ec31af8bedf1657",
+      "file": "slide-08-01-auction-truck.webp",
+      "kind": "photo",
+      "alt": "Military truck at the time of auction purchase",
+      "width": 2000,
+      "height": 1505,
+      "bytes": 252402,
+      "sha256": "4a94b5db2ef58b4f736ce53cae6d344845fcc2f019364303f4f2ab10109ac97b"
+    },
+    {
+      "slide": 8,
+      "image": 2,
+      "source_member": "ppt/media/image4.png",
+      "source_sha256": "f75ed4bef6259d3db0846a09a7a096f50fe8d1477eccb101fb03b0054a3746af",
+      "file": "slide-08-02-removing-military-box.webp",
+      "kind": "photo",
+      "alt": "Removing the original military box from the truck",
+      "width": 1912,
+      "height": 1222,
+      "bytes": 262810,
+      "sha256": "5ab3145f026d0d7ec0d6c5e37622403bc59839c244c896cb5548a3d6f900fce5"
+    },
+    {
+      "slide": 8,
+      "image": 3,
+      "source_member": "ppt/media/image9.png",
+      "source_sha256": "368e4c9ebe2b7d83a95734b920ee3ced027c5fee76899be02ee9a0cad1cf45c1",
+      "file": "slide-08-03-bare-chassis.webp",
+      "kind": "photo",
+      "alt": "Bare M1083 chassis after the military box was removed",
+      "width": 1030,
+      "height": 560,
+      "bytes": 101152,
+      "sha256": "365be5da1b96af747e5ec62d8db9e28ecf7448c69bae9be67b26a778610f823d"
+    },
+    {
+      "slide": 9,
+      "image": 1,
+      "source_member": "ppt/media/image8.png",
+      "source_sha256": "8e43e8147cb0840f72c4bb81c44aacfc55987c08c92381c4c0c5599bdd7c54f6",
+      "file": "slide-09-01-design-drawing.webp",
+      "kind": "diagram",
+      "alt": "Expedition habitat design drawing",
+      "width": 1600,
+      "height": 757,
+      "bytes": 430356,
+      "sha256": "0a3450b538aba361534cda62f9840c485f84ae40c3b0d7933e4d1f8a05946449"
+    },
+    {
+      "slide": 9,
+      "image": 2,
+      "source_member": "ppt/media/image3.png",
+      "source_sha256": "897c12a56a5848a17ff090409d81a9373f7e252cb3718b5ff6c43b107cf7a70b",
+      "file": "slide-09-02-habitat-model.webp",
+      "kind": "diagram",
+      "alt": "Expedition habitat structural model",
+      "width": 1647,
+      "height": 1005,
+      "bytes": 889596,
+      "sha256": "0c4b6f410a398e20f4c3de3cfabcf2056c7c1b4329ac3e41214343fe3be1549c"
+    },
+    {
+      "slide": 10,
+      "image": 1,
+      "source_member": "ppt/media/image10.png",
+      "source_sha256": "8dbed87f716adf343f02817f57863f450366fc9658d1a8a08a1908e0b3dba541",
+      "file": "slide-10-01-habitat-construction-front.webp",
+      "kind": "photo",
+      "alt": "Front view of the habitat under construction",
+      "width": 700,
+      "height": 500,
+      "bytes": 22648,
+      "sha256": "ea5102bd0bf172518df642a7e66677df0dd990980541f9cc3dd085fe9d6aacd5"
+    },
+    {
+      "slide": 10,
+      "image": 2,
+      "source_member": "ppt/media/image2.png",
+      "source_sha256": "6ca560cb10c420c5b47faf8715f218584ef42b0fba7b2e102dbcf123c96b6f98",
+      "file": "slide-10-02-habitat-construction-detail.webp",
+      "kind": "photo",
+      "alt": "Construction detail for the habitat box",
+      "width": 1757,
+      "height": 790,
+      "bytes": 41654,
+      "sha256": "cfd5ee0d235da7634c89845c3ea312d16db234fc18f1818420c2fea8aa5f43b7"
+    },
+    {
+      "slide": 12,
+      "image": 1,
+      "source_member": "ppt/media/image11.jpg",
+      "source_sha256": "dd06bca619f5cbffd4881a543b6760776b12d185000414e5fa508e21059ff902",
+      "file": "slide-12-01-habitat-power-system.webp",
+      "kind": "diagram",
+      "alt": "Habitat power system wiring diagram",
+      "width": 1242,
+      "height": 2048,
+      "bytes": 924094,
+      "sha256": "e631f2782a31d2b5fe68c7c2b06a9b3161b8f4a8e44db4a5a59448b4251f01fb"
+    },
+    {
+      "slide": 13,
+      "image": 1,
+      "source_member": "ppt/media/image13.png",
+      "source_sha256": "bd51ec3c9ff2de22d8928ea7c00ae09730ba15c39502a9b8a370874f87ad272b",
+      "file": "slide-13-01-alternator-charge-system.webp",
+      "kind": "diagram",
+      "alt": "Alternator charge system diagram",
+      "width": 2048,
+      "height": 1622,
+      "bytes": 122480,
+      "sha256": "b4b753ec97ef8cffaa96ac577481401f83cd3398c54f03814165ddcc613ee288"
+    },
+    {
+      "slide": 14,
+      "image": 1,
+      "source_member": "ppt/media/image22.png",
+      "source_sha256": "77a7f315b4e779844ade0b1470e023f8cfec21ecc4d94e2ff5aa38eb37c35abe",
+      "file": "slide-14-01-ac-dc-distribution.webp",
+      "kind": "diagram",
+      "alt": "AC and DC distribution wiring diagram",
+      "width": 2048,
+      "height": 1323,
+      "bytes": 1367360,
+      "sha256": "d7911b9aceeb3be9ea18f7ecc68ed80fcf493749e546c4cde23653f10cdf5486"
+    },
+    {
+      "slide": 16,
+      "image": 1,
+      "source_member": "ppt/media/image14.png",
+      "source_sha256": "e1072eef3c62151d7cf97edf2628f1f5907e5f4d4533414f0f8c29f275af28e0",
+      "file": "slide-16-01-plumbing-system.webp",
+      "kind": "diagram",
+      "alt": "Habitat plumbing system diagram",
+      "width": 1501,
+      "height": 2048,
+      "bytes": 148712,
+      "sha256": "07445cdcbe09c23e55f79d555dc0716e8fdf5cba8f39987a201ba620c43aa5cb"
+    },
+    {
+      "slide": 17,
+      "image": 1,
+      "source_member": "ppt/media/image12.png",
+      "source_sha256": "1afbca3544f99dc692ade552314acaaa33a44c497c14bef8de9adec4962afb12",
+      "file": "slide-17-01-water-heating-system.webp",
+      "kind": "diagram",
+      "alt": "Water heating system diagram",
+      "width": 2004,
+      "height": 1418,
+      "bytes": 115504,
+      "sha256": "7b8cb259e5e8ac150638b41c1e36e4fe233f35247f1a955094a4784fa36660fd"
+    },
+    {
+      "slide": 18,
+      "image": 1,
+      "source_member": "ppt/media/image18.png",
+      "source_sha256": "cfed38a56cde68aaca854ff1383b20ca507f1a06082bb778689948f2d60917a0",
+      "file": "slide-18-01-water-heating-controls.webp",
+      "kind": "diagram",
+      "alt": "Water heating electrical control diagram",
+      "width": 1615,
+      "height": 1297,
+      "bytes": 45288,
+      "sha256": "aef8d8a9e7d28b5f33415ad7fbc7de0fd2f2a891613b09c01cd6a195469de0b3"
+    },
+    {
+      "slide": 19,
+      "image": 1,
+      "source_member": "ppt/media/image27.png",
+      "source_sha256": "540e1827c3ee0e92747dd62ac3a7ffb6957f6a38085f2bd91baea0dfb694bebc",
+      "file": "slide-19-01-water-tank-layout.webp",
+      "kind": "diagram",
+      "alt": "Water tank installation layout",
+      "width": 2048,
+      "height": 1475,
+      "bytes": 119620,
+      "sha256": "cdfb2f029c389678420a499dfd50f107532514965272431f754ad0fbac218032"
+    },
+    {
+      "slide": 22,
+      "image": 1,
+      "source_member": "ppt/media/image20.png",
+      "source_sha256": "b4e02a1268f83a12724b7bc0fca519a16aa1228c345d8eac4e2ddd244407a2da",
+      "file": "slide-22-01-habitat-subframe-layout.webp",
+      "kind": "diagram",
+      "alt": "Habitat box and subframe layout",
+      "width": 2048,
+      "height": 1353,
+      "bytes": 81434,
+      "sha256": "5976295edbd3e5e278dfb9337376408f37f3098b9fe936333995f6e9c2ade981"
+    },
+    {
+      "slide": 22,
+      "image": 2,
+      "source_member": "ppt/media/image19.png",
+      "source_sha256": "a35a3de4b73c25d326529866e72350ad6ba08e966fe2cf59ee9aff70d4202c6b",
+      "file": "slide-22-02-habitat-side-elevation.webp",
+      "kind": "diagram",
+      "alt": "Habitat box side elevation drawing",
+      "width": 2048,
+      "height": 733,
+      "bytes": 31106,
+      "sha256": "4b7e354fb2f82a4ec38c41ee23b056d2456f8b3ebaf328709b18d76e607ced3d"
+    },
+    {
+      "slide": 22,
+      "image": 3,
+      "source_member": "ppt/media/image23.png",
+      "source_sha256": "c9f0b32587548490ad5758c1c7d45753b9645242b7a605ba23b51179c2c738eb",
+      "file": "slide-22-03-habitat-floor-plan.webp",
+      "kind": "diagram",
+      "alt": "Expedition habitat floor plan",
+      "width": 2048,
+      "height": 1002,
+      "bytes": 122982,
+      "sha256": "3b9c4280b5604694be6051585a0bf5d61aeda429e78d1bc4eadbdd22ddacaf14"
+    },
+    {
+      "slide": 23,
+      "image": 1,
+      "source_member": "ppt/media/image29.png",
+      "source_sha256": "2b26a66c69629e360430265fac2aba13448275fca9976d2e32a5a204f2342667",
+      "file": "slide-23-01-interior-kitchen-elevations.webp",
+      "kind": "diagram",
+      "alt": "Kitchen and interior wall elevation drawings",
+      "width": 1087,
+      "height": 645,
+      "bytes": 10892,
+      "sha256": "76dd7748fd1ac133520351df900bdb319e3481793fcfbe4f72e0d7b148913c7c"
+    },
+    {
+      "slide": 23,
+      "image": 2,
+      "source_member": "ppt/media/image25.png",
+      "source_sha256": "6e23d10d0c7be2d13223222158377cf4ee35d20aea018909e4edcf86d5ab913d",
+      "file": "slide-23-02-interior-side-layout.webp",
+      "kind": "diagram",
+      "alt": "Habitat side layout and interior elevation drawings",
+      "width": 1502,
+      "height": 990,
+      "bytes": 19216,
+      "sha256": "cd65f1968a073c297387522d417799f1b7c0757477a899191d0b13e9a1b4bfd2"
+    },
+    {
+      "slide": 23,
+      "image": 3,
+      "source_member": "ppt/media/image26.png",
+      "source_sha256": "a4f6ee596a90fe596d80293da9f1fb0294f6c1aa22f45aeacd8057e90db9183d",
+      "file": "slide-23-03-interior-furniture-layout.webp",
+      "kind": "diagram",
+      "alt": "Dinette and interior furniture layout drawings",
+      "width": 852,
+      "height": 775,
+      "bytes": 18810,
+      "sha256": "09c5ebb3e3511519bb1eb3509a78bcb86fc76a141083019faa1aac27c057e359"
+    },
+    {
+      "slide": 23,
+      "image": 4,
+      "source_member": "ppt/media/image28.png",
+      "source_sha256": "94ca63f2d832f2097449e4b8ef18c0fe9add7ada1f3468ac9c8a4fc9e22c7c2d",
+      "file": "slide-23-04-interior-bunk-layout.webp",
+      "kind": "diagram",
+      "alt": "Interior sleeping-area design drawings",
+      "width": 1577,
+      "height": 965,
+      "bytes": 29772,
+      "sha256": "bb83a7afbbb693be0e46a8255d75eae7d3e8e55c5d949fc57b686d49a539894c"
+    },
+    {
+      "slide": 24,
+      "image": 1,
+      "source_member": "ppt/media/image30.png",
+      "source_sha256": "10d03b7329448be81a9a3100aa11230cf3f9c2813fcc3fc85bee2c4b312b3ce1",
+      "file": "slide-24-01-bunk-beds.webp",
+      "kind": "diagram",
+      "alt": "Bunk bed construction drawings",
+      "width": 982,
+      "height": 950,
+      "bytes": 34110,
+      "sha256": "9dae5d0976c7314b4a25c7da6cb323f13c4d91e4cd884e84530bdd6b53b81fc3"
+    }
+  ],
+  "slides": [
+    {
+      "slide": 1,
+      "text": [
+        "FROM MILITARY TRUCK TO SELF-CONTAINED EXPEDITION HOME",
+        "Engineering an off-grid overland vehicle from the chassis up",
+        "GORDIN"
+      ],
+      "images": [
+        {
+          "image_number": 1,
+          "source_member": "ppt/media/image1.png",
+          "source_sha256": "e967e63ff8ced846c39864af89ced04f748ec9fc822c7868bec6e27c3ddc4446"
+        }
+      ]
+    },
+    {
+      "slide": 2,
+      "text": [
+        "CONTENT",
+        "INTRODUCTION",
+        "SPECIFICATIONS",
+        "FROM MILITARY TRUCK TO EXPEDITION HOME (Before & After)",
+        "HOW IT WAS BUILT (10–15 construction photographs and timeline)",
+        "OFF-GRID ELECTRICAL SYSTEM",
+        "WATER + HEATING + CLIMATE (Plumbing, water tanks, heater, insulation and AC )",
+        "LIFE INSIDE (Floor plan + kitchen + refrigerator + Splendide washer/dryer + Farberware dishwasher + Breville microwave/oven + storage/interior design)",
+        "CONCLUSIONS (WHAT I LEARNED)"
+      ],
+      "images": []
+    },
+    {
+      "slide": 3,
+      "text": [
+        "INTRODUCTION"
+      ],
+      "images": []
+    },
+    {
+      "slide": 4,
+      "text": [
+        "Truck Specifications — 2003 M1083",
+        "Stewart & Stevenson",
+        "Manufacturer",
+        "Stewart & Stevenson Tactical Vehicle Systems",
+        "Model",
+        "M1083A1 FMTV / MTV",
+        "Year",
+        "2003",
+        "Original military purpose",
+        "5-ton Medium Tactical Vehicle (MTV) cargo truck — designed to transport military cargo, equipment and personnel and tow tactical trailers",
+        "Configuration",
+        "6×6, full-time all-wheel drive",
+        "Engine",
+        "Caterpillar 3126 ATAAC, 7.2 L (440 cu in), inline 6-cylinder, turbocharged and air-to-air aftercooled diesel",
+        "Horsepower",
+        "330 hp @ 2,600 rpm",
+        "Torque",
+        "Approx. 850 lb-ft for the 3126-powered MTV configuration",
+        "Transmission",
+        "Allison MD3070PT, electronically controlled 7-speed automatic",
+        "Transfer case",
+        "Integral with transmission, full-time AWD",
+        "Normal torque split",
+        "30% front / 70% rear",
+        "Off-road torque split",
+        "50% front / 50% rear",
+        "Axles",
+        "3 — front steering axle + intermediate drive axle + rear drive axle, ArvinMeritor",
+        "Axle ratio",
+        "Approximately 6.14:1 high speed gears with hub planetary gears",
+        "Tires",
+        "395/85R20 military all-terrain, Goodyear MV/T"
+      ],
+      "images": []
+    },
+    {
+      "slide": 5,
+      "text": [
+        "Truck Specifications",
+        "Central Tire Inflation",
+        "CTIS — Central Tire Inflation System",
+        "Original Gross Vehicle Weight",
+        "30,896 lb / 14,017 kg (curb weight + rated payload)",
+        "Towing capacity",
+        "21,000 lb / 9,534 kg",
+        "Fuel capacity",
+        "66 gal total / 64 gal usable (250L / 241L)",
+        "Range",
+        "About 300 miles / 483 km",
+        "Maximum road speed",
+        "Approximately 76 mph / 121km/h",
+        "Electrical system",
+        "12/24-volt military electrical architecture",
+        "Starter",
+        "24 V",
+        "Alternator",
+        "250 A, 24 V",
+        "Ground clearance",
+        "Approximately 22 in loaded, about 14.4 in under axle",
+        "Fording depth",
+        "30 in / 76 cm standard",
+        "Maximum grade",
+        "60%"
+      ],
+      "images": []
+    },
+    {
+      "slide": 6,
+      "text": [
+        "Original Specs"
+      ],
+      "images": [
+        {
+          "image_number": 1,
+          "source_member": "ppt/media/image5.png",
+          "source_sha256": "2cea3d9b62c8fa1000badbac3e47a6c424416a939143bd7104fa318dd1c05cfb",
+          "file": "slide-06-01-original-specifications.webp",
+          "kind": "diagram",
+          "alt": "Original M1083 truck specification diagram",
+          "width": 1273,
+          "height": 454,
+          "bytes": 152628,
+          "sha256": "b77e9a5103ad90d2cafd24df719d33e74a7134c60d5d1599a71e537c14c78724"
+        }
+      ]
+    },
+    {
+      "slide": 7,
+      "text": [
+        "FROM MILITARY TRUCK TO EXPEDITION HOME",
+        "AFTER",
+        "BEFORE"
+      ],
+      "images": [
+        {
+          "image_number": 1,
+          "source_member": "ppt/media/image16.png",
+          "source_sha256": "4fd4adc5e11865bc104ad39eed538dd34adbce02736894e582dc24b20eb2a1a8",
+          "file": "slide-07-01-before-military-truck.webp",
+          "kind": "photo",
+          "alt": "Original green military truck before conversion",
+          "width": 1295,
+          "height": 862,
+          "bytes": 150670,
+          "sha256": "3b58d03f69742340a341d74c2ca21911d63c32258f6b39807a39f9a50b93fee8"
+        },
+        {
+          "image_number": 2,
+          "source_member": "ppt/media/image17.png",
+          "source_sha256": "b8d131ed0943d6ac8e1c5561ab0893b0b7973633ce389b552506d86a594082e9",
+          "file": "slide-07-02-completed-truck-side.webp",
+          "kind": "photo",
+          "alt": "Completed expedition truck viewed from the side",
+          "width": 1145,
+          "height": 592,
+          "bytes": 70348,
+          "sha256": "c9d59e91932f577d86bc70f89cf426001795af56b232897aa50b97c802467212"
+        },
+        {
+          "image_number": 3,
+          "source_member": "ppt/media/image6.png",
+          "source_sha256": "5e98a06b36bf81745102d64a1099f269fc16647d4c3a2cdaadf9f7407077a888",
+          "file": "slide-07-03-completed-truck-rear-side.webp",
+          "kind": "photo",
+          "alt": "Completed expedition truck viewed from the rear side",
+          "width": 1265,
+          "height": 750,
+          "bytes": 67850,
+          "sha256": "be4e095a03802ca40a1289db75ef55bf6c03832d3a307133e8bbc81a6e8d8eab"
+        },
+        {
+          "image_number": 4,
+          "source_member": "ppt/media/image21.png",
+          "source_sha256": "b77968050e38e1b73e408436098fb263fc464b3d2d0f16489d554eb688314b0d",
+          "file": "slide-07-04-completed-truck-rear.webp",
+          "kind": "photo",
+          "alt": "Rear exterior of the completed expedition habitat",
+          "width": 1485,
+          "height": 1242,
+          "bytes": 80292,
+          "sha256": "1c73f8445abb6d294c4ad95af95cb2ff78c262be565f9cd01327b7e1f00f7782"
+        },
+        {
+          "image_number": 5,
+          "source_member": "ppt/media/image15.png",
+          "source_sha256": "45641ec4ea41a806ed2c2c2747fe82fcfc65b143d957b7ad62d809237f7df33d",
+          "file": "slide-07-05-original-cargo-truck-front.webp",
+          "kind": "photo",
+          "alt": "Original military cargo truck viewed from the front corner",
+          "width": 1960,
+          "height": 1517,
+          "bytes": 237850,
+          "sha256": "b920b27bb2c3c7073a7c0cc28d42516ba7d5225382d288360aace9d820ef445f"
+        },
+        {
+          "image_number": 6,
+          "source_member": "ppt/media/image7.png",
+          "source_sha256": "0623bce1a5adb6a0c336b9260d55f47b191943c1d7c42363f377627febb009a7",
+          "file": "slide-07-06-original-cargo-truck-angle.webp",
+          "kind": "photo",
+          "alt": "Original military cargo truck viewed at a second angle",
+          "width": 1935,
+          "height": 1480,
+          "bytes": 239712,
+          "sha256": "f9ac56783e2c1a2900ec33966ce6a6b1b75eea3d6ebfe0d391614cf09fab02ca"
+        }
+      ]
+    },
+    {
+      "slide": 8,
+      "text": [
+        "HOW IT WAS BUILT",
+        "2020",
+        "Purchase on Auction",
+        "Remove the Box and Shipped to KY & NJ",
+        "2021"
+      ],
+      "images": [
+        {
+          "image_number": 1,
+          "source_member": "ppt/media/image24.png",
+          "source_sha256": "a7915fe07668106e334364d45bc843f785d1a7fa0f40b8b61ec31af8bedf1657",
+          "file": "slide-08-01-auction-truck.webp",
+          "kind": "photo",
+          "alt": "Military truck at the time of auction purchase",
+          "width": 2000,
+          "height": 1505,
+          "bytes": 252402,
+          "sha256": "4a94b5db2ef58b4f736ce53cae6d344845fcc2f019364303f4f2ab10109ac97b"
+        },
+        {
+          "image_number": 2,
+          "source_member": "ppt/media/image4.png",
+          "source_sha256": "f75ed4bef6259d3db0846a09a7a096f50fe8d1477eccb101fb03b0054a3746af",
+          "file": "slide-08-02-removing-military-box.webp",
+          "kind": "photo",
+          "alt": "Removing the original military box from the truck",
+          "width": 1912,
+          "height": 1222,
+          "bytes": 262810,
+          "sha256": "5ab3145f026d0d7ec0d6c5e37622403bc59839c244c896cb5548a3d6f900fce5"
+        },
+        {
+          "image_number": 3,
+          "source_member": "ppt/media/image9.png",
+          "source_sha256": "368e4c9ebe2b7d83a95734b920ee3ced027c5fee76899be02ee9a0cad1cf45c1",
+          "file": "slide-08-03-bare-chassis.webp",
+          "kind": "photo",
+          "alt": "Bare M1083 chassis after the military box was removed",
+          "width": 1030,
+          "height": 560,
+          "bytes": 101152,
+          "sha256": "365be5da1b96af747e5ec62d8db9e28ecf7448c69bae9be67b26a778610f823d"
+        }
+      ]
+    },
+    {
+      "slide": 9,
+      "text": [
+        "2021 June",
+        "Drawings Started",
+        "2023",
+        "Dec",
+        "Drawings Finished"
+      ],
+      "images": [
+        {
+          "image_number": 1,
+          "source_member": "ppt/media/image8.png",
+          "source_sha256": "8e43e8147cb0840f72c4bb81c44aacfc55987c08c92381c4c0c5599bdd7c54f6",
+          "file": "slide-09-01-design-drawing.webp",
+          "kind": "diagram",
+          "alt": "Expedition habitat design drawing",
+          "width": 1600,
+          "height": 757,
+          "bytes": 430356,
+          "sha256": "0a3450b538aba361534cda62f9840c485f84ae40c3b0d7933e4d1f8a05946449"
+        },
+        {
+          "image_number": 2,
+          "source_member": "ppt/media/image3.png",
+          "source_sha256": "897c12a56a5848a17ff090409d81a9373f7e252cb3718b5ff6c43b107cf7a70b",
+          "file": "slide-09-02-habitat-model.webp",
+          "kind": "diagram",
+          "alt": "Expedition habitat structural model",
+          "width": 1647,
+          "height": 1005,
+          "bytes": 889596,
+          "sha256": "0c4b6f410a398e20f4c3de3cfabcf2056c7c1b4329ac3e41214343fe3be1549c"
+        }
+      ]
+    },
+    {
+      "slide": 10,
+      "text": [
+        "Habitat Construction"
+      ],
+      "images": [
+        {
+          "image_number": 1,
+          "source_member": "ppt/media/image10.png",
+          "source_sha256": "8dbed87f716adf343f02817f57863f450366fc9658d1a8a08a1908e0b3dba541",
+          "file": "slide-10-01-habitat-construction-front.webp",
+          "kind": "photo",
+          "alt": "Front view of the habitat under construction",
+          "width": 700,
+          "height": 500,
+          "bytes": 22648,
+          "sha256": "ea5102bd0bf172518df642a7e66677df0dd990980541f9cc3dd085fe9d6aacd5"
+        },
+        {
+          "image_number": 2,
+          "source_member": "ppt/media/image2.png",
+          "source_sha256": "6ca560cb10c420c5b47faf8715f218584ef42b0fba7b2e102dbcf123c96b6f98",
+          "file": "slide-10-02-habitat-construction-detail.webp",
+          "kind": "photo",
+          "alt": "Construction detail for the habitat box",
+          "width": 1757,
+          "height": 790,
+          "bytes": 41654,
+          "sha256": "cfd5ee0d235da7634c89845c3ea312d16db234fc18f1818420c2fea8aa5f43b7"
+        }
+      ]
+    },
+    {
+      "slide": 11,
+      "text": [
+        "5.",
+        "OFF-GRID ELECTRICAL SYSTEM"
+      ],
+      "images": []
+    },
+    {
+      "slide": 12,
+      "text": [
+        "Habitat Power System"
+      ],
+      "images": [
+        {
+          "image_number": 1,
+          "source_member": "ppt/media/image11.jpg",
+          "source_sha256": "dd06bca619f5cbffd4881a543b6760776b12d185000414e5fa508e21059ff902",
+          "file": "slide-12-01-habitat-power-system.webp",
+          "kind": "diagram",
+          "alt": "Habitat power system wiring diagram",
+          "width": 1242,
+          "height": 2048,
+          "bytes": 924094,
+          "sha256": "e631f2782a31d2b5fe68c7c2b06a9b3161b8f4a8e44db4a5a59448b4251f01fb"
+        }
+      ]
+    },
+    {
+      "slide": 13,
+      "text": [
+        "Alternator Charge System"
+      ],
+      "images": [
+        {
+          "image_number": 1,
+          "source_member": "ppt/media/image13.png",
+          "source_sha256": "bd51ec3c9ff2de22d8928ea7c00ae09730ba15c39502a9b8a370874f87ad272b",
+          "file": "slide-13-01-alternator-charge-system.webp",
+          "kind": "diagram",
+          "alt": "Alternator charge system diagram",
+          "width": 2048,
+          "height": 1622,
+          "bytes": 122480,
+          "sha256": "b4b753ec97ef8cffaa96ac577481401f83cd3398c54f03814165ddcc613ee288"
+        }
+      ]
+    },
+    {
+      "slide": 14,
+      "text": [
+        "AC / DC Distribution"
+      ],
+      "images": [
+        {
+          "image_number": 1,
+          "source_member": "ppt/media/image22.png",
+          "source_sha256": "77a7f315b4e779844ade0b1470e023f8cfec21ecc4d94e2ff5aa38eb37c35abe",
+          "file": "slide-14-01-ac-dc-distribution.webp",
+          "kind": "diagram",
+          "alt": "AC and DC distribution wiring diagram",
+          "width": 2048,
+          "height": 1323,
+          "bytes": 1367360,
+          "sha256": "d7911b9aceeb3be9ea18f7ecc68ed80fcf493749e546c4cde23653f10cdf5486"
+        }
+      ]
+    },
+    {
+      "slide": 15,
+      "text": [
+        "6.",
+        "WATER + HEATING + CLIMATE",
+        "(Plumbing, water tanks, heater, insulation and AC )"
+      ],
+      "images": []
+    },
+    {
+      "slide": 16,
+      "text": [
+        "Plumbing System"
+      ],
+      "images": [
+        {
+          "image_number": 1,
+          "source_member": "ppt/media/image14.png",
+          "source_sha256": "e1072eef3c62151d7cf97edf2628f1f5907e5f4d4533414f0f8c29f275af28e0",
+          "file": "slide-16-01-plumbing-system.webp",
+          "kind": "diagram",
+          "alt": "Habitat plumbing system diagram",
+          "width": 1501,
+          "height": 2048,
+          "bytes": 148712,
+          "sha256": "07445cdcbe09c23e55f79d555dc0716e8fdf5cba8f39987a201ba620c43aa5cb"
+        }
+      ]
+    },
+    {
+      "slide": 17,
+      "text": [
+        "Water Heating System"
+      ],
+      "images": [
+        {
+          "image_number": 1,
+          "source_member": "ppt/media/image12.png",
+          "source_sha256": "1afbca3544f99dc692ade552314acaaa33a44c497c14bef8de9adec4962afb12",
+          "file": "slide-17-01-water-heating-system.webp",
+          "kind": "diagram",
+          "alt": "Water heating system diagram",
+          "width": 2004,
+          "height": 1418,
+          "bytes": 115504,
+          "sha256": "7b8cb259e5e8ac150638b41c1e36e4fe233f35247f1a955094a4784fa36660fd"
+        }
+      ]
+    },
+    {
+      "slide": 18,
+      "text": [
+        "Water Heating Electrical Control Diagram"
+      ],
+      "images": [
+        {
+          "image_number": 1,
+          "source_member": "ppt/media/image18.png",
+          "source_sha256": "cfed38a56cde68aaca854ff1383b20ca507f1a06082bb778689948f2d60917a0",
+          "file": "slide-18-01-water-heating-controls.webp",
+          "kind": "diagram",
+          "alt": "Water heating electrical control diagram",
+          "width": 1615,
+          "height": 1297,
+          "bytes": 45288,
+          "sha256": "aef8d8a9e7d28b5f33415ad7fbc7de0fd2f2a891613b09c01cd6a195469de0b3"
+        }
+      ]
+    },
+    {
+      "slide": 19,
+      "text": [
+        "WATER TANK"
+      ],
+      "images": [
+        {
+          "image_number": 1,
+          "source_member": "ppt/media/image27.png",
+          "source_sha256": "540e1827c3ee0e92747dd62ac3a7ffb6957f6a38085f2bd91baea0dfb694bebc",
+          "file": "slide-19-01-water-tank-layout.webp",
+          "kind": "diagram",
+          "alt": "Water tank installation layout",
+          "width": 2048,
+          "height": 1475,
+          "bytes": 119620,
+          "sha256": "cdfb2f029c389678420a499dfd50f107532514965272431f754ad0fbac218032"
+        }
+      ]
+    },
+    {
+      "slide": 20,
+      "text": [
+        "7.   LIFE INSIDE",
+        "(Floor plan + kitchen + refrigerator + Splendide washer/dryer + Farberware dishwasher + Breville microwave/oven + storage/interior design)"
+      ],
+      "images": []
+    },
+    {
+      "slide": 21,
+      "text": [
+        "HABITAT BASICS",
+        "Solar- 5 LG Panels of 435 Watts = 2175 Watts",
+        "Battery - 3 x 300Ah Banks @ 24V = 21.6KWatts",
+        "Water - 150 Gallon Fresh",
+        "Gray - 75 Gallon",
+        "Yellow - 5 Gallon"
+      ],
+      "images": []
+    },
+    {
+      "slide": 22,
+      "text": [
+        "Habitat Box  & Subframe"
+      ],
+      "images": [
+        {
+          "image_number": 1,
+          "source_member": "ppt/media/image20.png",
+          "source_sha256": "b4e02a1268f83a12724b7bc0fca519a16aa1228c345d8eac4e2ddd244407a2da",
+          "file": "slide-22-01-habitat-subframe-layout.webp",
+          "kind": "diagram",
+          "alt": "Habitat box and subframe layout",
+          "width": 2048,
+          "height": 1353,
+          "bytes": 81434,
+          "sha256": "5976295edbd3e5e278dfb9337376408f37f3098b9fe936333995f6e9c2ade981"
+        },
+        {
+          "image_number": 2,
+          "source_member": "ppt/media/image19.png",
+          "source_sha256": "a35a3de4b73c25d326529866e72350ad6ba08e966fe2cf59ee9aff70d4202c6b",
+          "file": "slide-22-02-habitat-side-elevation.webp",
+          "kind": "diagram",
+          "alt": "Habitat box side elevation drawing",
+          "width": 2048,
+          "height": 733,
+          "bytes": 31106,
+          "sha256": "4b7e354fb2f82a4ec38c41ee23b056d2456f8b3ebaf328709b18d76e607ced3d"
+        },
+        {
+          "image_number": 3,
+          "source_member": "ppt/media/image23.png",
+          "source_sha256": "c9f0b32587548490ad5758c1c7d45753b9645242b7a605ba23b51179c2c738eb",
+          "file": "slide-22-03-habitat-floor-plan.webp",
+          "kind": "diagram",
+          "alt": "Expedition habitat floor plan",
+          "width": 2048,
+          "height": 1002,
+          "bytes": 122982,
+          "sha256": "3b9c4280b5604694be6051585a0bf5d61aeda429e78d1bc4eadbdd22ddacaf14"
+        }
+      ]
+    },
+    {
+      "slide": 23,
+      "text": [
+        "Lights",
+        "Windows and Doors",
+        "Dinette",
+        "Kitchen"
+      ],
+      "images": [
+        {
+          "image_number": 1,
+          "source_member": "ppt/media/image29.png",
+          "source_sha256": "2b26a66c69629e360430265fac2aba13448275fca9976d2e32a5a204f2342667",
+          "file": "slide-23-01-interior-kitchen-elevations.webp",
+          "kind": "diagram",
+          "alt": "Kitchen and interior wall elevation drawings",
+          "width": 1087,
+          "height": 645,
+          "bytes": 10892,
+          "sha256": "76dd7748fd1ac133520351df900bdb319e3481793fcfbe4f72e0d7b148913c7c"
+        },
+        {
+          "image_number": 2,
+          "source_member": "ppt/media/image25.png",
+          "source_sha256": "6e23d10d0c7be2d13223222158377cf4ee35d20aea018909e4edcf86d5ab913d",
+          "file": "slide-23-02-interior-side-layout.webp",
+          "kind": "diagram",
+          "alt": "Habitat side layout and interior elevation drawings",
+          "width": 1502,
+          "height": 990,
+          "bytes": 19216,
+          "sha256": "cd65f1968a073c297387522d417799f1b7c0757477a899191d0b13e9a1b4bfd2"
+        },
+        {
+          "image_number": 3,
+          "source_member": "ppt/media/image26.png",
+          "source_sha256": "a4f6ee596a90fe596d80293da9f1fb0294f6c1aa22f45aeacd8057e90db9183d",
+          "file": "slide-23-03-interior-furniture-layout.webp",
+          "kind": "diagram",
+          "alt": "Dinette and interior furniture layout drawings",
+          "width": 852,
+          "height": 775,
+          "bytes": 18810,
+          "sha256": "09c5ebb3e3511519bb1eb3509a78bcb86fc76a141083019faa1aac27c057e359"
+        },
+        {
+          "image_number": 4,
+          "source_member": "ppt/media/image28.png",
+          "source_sha256": "94ca63f2d832f2097449e4b8ef18c0fe9add7ada1f3468ac9c8a4fc9e22c7c2d",
+          "file": "slide-23-04-interior-bunk-layout.webp",
+          "kind": "diagram",
+          "alt": "Interior sleeping-area design drawings",
+          "width": 1577,
+          "height": 965,
+          "bytes": 29772,
+          "sha256": "bb83a7afbbb693be0e46a8255d75eae7d3e8e55c5d949fc57b686d49a539894c"
+        }
+      ]
+    },
+    {
+      "slide": 24,
+      "text": [
+        "Bunk Beds"
+      ],
+      "images": [
+        {
+          "image_number": 1,
+          "source_member": "ppt/media/image30.png",
+          "source_sha256": "10d03b7329448be81a9a3100aa11230cf3f9c2813fcc3fc85bee2c4b312b3ce1",
+          "file": "slide-24-01-bunk-beds.webp",
+          "kind": "diagram",
+          "alt": "Bunk bed construction drawings",
+          "width": 982,
+          "height": 950,
+          "bytes": 34110,
+          "sha256": "9dae5d0976c7314b4a25c7da6cb323f13c4d91e4cd884e84530bdd6b53b81fc3"
+        }
+      ]
+    },
+    {
+      "slide": 25,
+      "text": [],
+      "images": [
+        {
+          "image_number": 1,
+          "source_member": "ppt/media/image31.png",
+          "source_sha256": "2079389cf595afdcd2564fe7ed475590e95605549b1996eb3d0c3e62514c68af"
+        }
+      ]
+    },
+    {
+      "slide": 26,
+      "text": [],
+      "images": [
+        {
+          "image_number": 1,
+          "source_member": "ppt/media/image31.png",
+          "source_sha256": "2079389cf595afdcd2564fe7ed475590e95605549b1996eb3d0c3e62514c68af"
+        }
+      ]
+    },
+    {
+      "slide": 27,
+      "text": [],
+      "images": [
+        {
+          "image_number": 1,
+          "source_member": "ppt/media/image32.png",
+          "source_sha256": "951f7a2a5e49f87825e6f74cd37b97ad25c2e438e556abc5efee0352a9e3a75f"
+        }
+      ]
+    },
+    {
+      "slide": 28,
+      "text": [
+        "CONCLUSIONS",
+        "(WHAT I LEARNED)",
+        "Contact:",
+        "Charles Gomes",
+        "@GoFamExplore",
+        "gofamexplore@gmail.com",
+        "www.GoFamExplore.com"
+      ],
+      "images": [
+        {
+          "image_number": 1,
+          "source_member": "ppt/media/image31.png",
+          "source_sha256": "2079389cf595afdcd2564fe7ed475590e95605549b1996eb3d0c3e62514c68af"
+        }
+      ]
+    }
+  ]
+}

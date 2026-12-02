@@ -6,12 +6,12 @@ Read this guide before changing the website, galleries, travel map, or content. 
 
 This repository is a static website for the GoFamExplore family. The intended experience must work on desktop and smartphone screens. Keep implementation static HTML, CSS, and JavaScript unless the user asks to change that constraint. Prefer the existing visual language and local assets over introducing a framework or replacing the design wholesale.
 
-The initial implementation exists: root `index.html` is the GoFamExplore home, with shared `styles.css` and separate `truck.html` and `carl.html` pages. The home page reads generated local route/photo data, draws travel routes, clusters geotagged photo markers, and supports preview/full-size image interactions. Carl's profile, results, progression, portfolio, setup, and Instagram section are migrated. The truck page has photos and a build-details placeholder.
+The initial implementation exists: root `index.html` is the GoFamExplore home, with shared `styles.css` and separate `truck.html` and `carl.html` pages. The home page reads generated local route/photo data, draws travel routes, clusters geotagged photo markers, and supports preview/full-size image interactions. Carl's profile, results, progression, portfolio, setup, and Instagram section are migrated. The truck page presents the verified conversion specifications, build timeline, off-grid systems, habitat design, and portfolio imagery.
 
 ## Confirmed Site Structure
 
 - Root `index.html` is the GoFamExplore home. It covers family travel, places visited, photo galleries, wingfoiling, mountain biking, and events the family hosts.
-- `truck.html` is the Truck page for the truck and its build/specifications; verified build details still need to be added.
+- `truck.html` is the Truck page for the truck and its verified build/specifications. It is generated from curated assets extracted from the canonical Google Slides PPTX export at `assets/truck/truck.pptx`.
 - `carl.html` is Carl's page for his profile, portfolio photos, competition highlights, progression, partner pitch, current setup, and Instagram presence. Keep Carl's profile, gallery, results/events, and equipment setup together on the Carl page; do not split them into separate Carl pages unless the user changes this decision.
 - Provide consistent navigation among GoFamExplore, Truck, and Carl. Keep navigation usable at phone widths; do not hide the only way to reach an area on small screens.
 - Keep an Events link in the top navigation on every page, targeting `index.html#events`. Account for the sticky header when scrolling to the section.
@@ -47,6 +47,15 @@ The initial implementation exists: root `index.html` is the GoFamExplore home, w
 The script parses loose `.gpx`/`.kml` files plus GPX members inside GPS ZIP archives. It scans top-level and nested loose JPEG/JPG images for EXIF GPS metadata and intentionally ignores image ZIP archives. It never modifies original GPS or image files. Empty and single-point exports are reported and omitted; malformed sources are only recovered when complete track points can be extracted, and recovered routes are marked as partial in GeoJSON.
 
 `route-analysis.json` records every detected jump, display break, omitted isolated point, timestamp issue, and recurring jump coordinate. Use it to investigate future GPS logger artifacts after regeneration instead of editing generated route coordinates by hand.
+
+### Refreshing Truck Portfolio Data
+
+1. Export the current Google Slides presentation as PPTX and replace `assets\truck\truck.pptx`.
+2. From the repository root, run `python scripts\build_truck_portfolio.py`.
+3. Review `assets\truck\portfolio\manifest.json`, generated filenames/alt text, and any changed slide text. Update `truck.html` only for intentional presentation changes.
+4. Commit the replacement PPTX, regenerated `assets\truck\portfolio\`, and reviewed `truck.html` changes together.
+
+The generator reads the PPTX directly, records the source and each media member in the manifest, creates deterministic WebP assets, and removes stale generated files that are no longer selected. It does not require Google credentials or modify the original source export.
 
 ## Asset And Gallery Practices
 
@@ -90,6 +99,5 @@ Existing visual conventions include an ink/white/gold palette, responsive layout
 
 - Specific travel destinations and trip descriptions.
 - Additional details and dates for events GoFamExplore hosts beyond the confirmed Friday and Thursday weekly events.
-- Truck model, specifications, build stages, and technical details.
 - Any preferred names/descriptions for map stops or GPS recordings beyond their date-based filenames.
-- Text extraction from `assets/truck/Portfolio.pdf`; rerun the travel map generator after additional GPS/photo sources are added.
+- Rerun the travel map generator after additional GPS/photo sources are added.

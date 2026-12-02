@@ -80,6 +80,61 @@ img { max-width: 100%; display: block; }
 .travel-photo-cluster-count { position: absolute; right: -8px; bottom: -5px; min-width: 25px; padding: 3px 6px; border: 2px solid var(--white); border-radius: 999px; color: var(--white); background: var(--teal); font: 800 .75rem 'Trebuchet MS', sans-serif; text-align: center; }
 .gallery { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
 .gallery img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 6px; }
+.button-link { display: inline-block; margin-top: 26px; padding: 12px 18px; border-radius: 6px; color: var(--white); background: var(--ink); text-decoration: none; font: 800 .9rem 'Trebuchet MS', sans-serif; }
+.button-link:hover { background: var(--teal); }
+.truck-hero { overflow: hidden; }
+.truck-hero h1 { font-size: clamp(3rem, 6vw, 5.5rem); }
+.truck-hero-layout { display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); gap: clamp(30px, 5vw, 72px); align-items: center; }
+.truck-hero-media { position: relative; margin: 0; }
+.truck-hero-media::after { position: absolute; inset: 14px -14px -14px 14px; z-index: 0; border: 2px solid var(--gold); border-radius: 8px; content: ""; }
+.truck-hero-media a { position: relative; z-index: 1; display: block; overflow: hidden; border-radius: 8px; box-shadow: 0 18px 55px rgba(23, 33, 43, .18); }
+.truck-hero-media img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.truck-overview { padding-top: 58px; }
+.stat-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-top: 34px; }
+.stat-card { display: grid; min-height: 122px; align-content: center; padding: 22px; border: 1px solid var(--line); border-top: 4px solid var(--gold); border-radius: 8px; background: var(--white); text-align: center; }
+.stat-card strong { color: var(--ink); font: 800 clamp(1.45rem, 3vw, 2.25rem) 'Trebuchet MS', sans-serif; }
+.stat-card span { margin-top: 5px; color: var(--muted); font: 700 .78rem 'Trebuchet MS', sans-serif; letter-spacing: .05em; text-transform: uppercase; }
+.section-heading { display: flex; align-items: end; justify-content: space-between; gap: 36px; margin-bottom: 34px; }
+.section-heading h2 { margin-bottom: 0; }
+.section-heading .section-intro { margin: 0; max-width: 540px; }
+.spec-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.spec-group { padding: 28px; border: 1px solid var(--line); border-radius: 8px; background: var(--white); }
+.spec-group h3 { margin: 0 0 18px; color: var(--teal); font-size: 1.5rem; }
+.spec-group dl { margin: 0; }
+.spec-group dl div { display: grid; grid-template-columns: minmax(130px, .7fr) minmax(0, 1.3fr); gap: 18px; padding: 11px 0; border-top: 1px solid var(--line); }
+.spec-group dt { color: var(--muted); font: 700 .82rem 'Trebuchet MS', sans-serif; letter-spacing: .03em; }
+.spec-group dd { margin: 0; font: 700 .92rem 'Trebuchet MS', sans-serif; }
+.portfolio-figure { margin: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 8px; background: var(--white); }
+.portfolio-figure a { display: block; overflow: hidden; }
+.portfolio-figure img { width: 100%; height: 100%; min-height: 220px; object-fit: cover; transition: transform .2s ease; }
+.portfolio-figure a:hover img { transform: scale(1.02); }
+.portfolio-figure figcaption { padding: 13px 15px; color: var(--muted); font: .83rem 'Trebuchet MS', sans-serif; }
+.wide-figure { max-width: 880px; margin: 36px auto 0; }
+.wide-figure img { min-height: 0; object-fit: contain; }
+.build-timeline { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; margin: 36px 0; padding: 0; list-style: none; counter-reset: timeline; }
+.build-timeline li { position: relative; display: grid; align-content: start; gap: 12px; min-height: 210px; padding: 28px 22px; border-top: 4px solid var(--gold); background: var(--white); box-shadow: 0 8px 24px rgba(23, 33, 43, .06); }
+.build-timeline strong { color: var(--teal); font: 800 1.15rem 'Trebuchet MS', sans-serif; }
+.build-timeline span { color: var(--muted); font-size: .95rem; }
+.portfolio-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.portfolio-grid img { aspect-ratio: 4 / 3; }
+.habitat-stats { margin-bottom: 36px; }
+.system-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.system-card { display: grid; align-content: start; padding: 24px; border: 1px solid var(--line); border-radius: 8px; background: var(--white); }
+.system-card h3 { margin: 0 0 8px; color: var(--teal); font-size: 1.45rem; }
+.system-card p { margin: 0 0 18px; color: var(--muted); }
+.system-card > a, .system-diagram-pair { display: block; margin-top: auto; overflow: hidden; border: 1px solid var(--line); border-radius: 5px; background: #f0f3f2; }
+.system-card img { width: 100%; height: 330px; object-fit: contain; background: #f0f3f2; }
+.system-diagram-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.system-diagram-pair a + a { border-left: 1px solid var(--line); }
+.floor-plan-figure { max-width: 980px; margin: 34px auto 28px; }
+.floor-plan-figure img, .technical-grid img { min-height: 0; object-fit: contain; background: #f0f3f2; }
+.floor-plan-figure img { max-height: 650px; }
+.technical-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.technical-grid .portfolio-figure img { aspect-ratio: 4 / 3; }
+.source-note { margin-top: 34px; padding: 20px 22px; border-left: 4px solid var(--gold); background: #fffaf0; }
+.source-note strong { color: var(--ink); font-family: 'Trebuchet MS', sans-serif; }
+.source-note p { margin: 5px 0 0; color: #5c4a20; }
+.source-note a { text-underline-offset: .15em; }
 .instagram-section { background: var(--white); }
 .instagram-preview { width: min(100%, 540px); margin: 0 auto; }
 .instagram-profile-link { display: block; margin: 0 0 16px; padding: 13px 18px; border: 1px solid var(--ink); border-radius: 6px; color: var(--white); background: var(--ink); text-align: center; text-decoration: none; font: 700 1rem 'Trebuchet MS', sans-serif; }
@@ -101,12 +156,28 @@ img { max-width: 100%; display: block; }
 .lightbox-close:hover { background: rgba(255, 255, 255, .28); }
 .pending { border-left: 4px solid var(--gold); background: #fffaf0; padding: 18px 20px; color: #5c4a20; }
 .footer { padding: 32px 0; border-top: 1px solid var(--line); color: var(--muted); font: .85rem 'Trebuchet MS', sans-serif; }
+@media (max-width: 960px) {
+  .truck-hero-layout { grid-template-columns: 1fr; }
+  .truck-hero-media { width: min(100%, 800px); }
+}
 @media (max-width: 760px) {
   .header-row { align-items: flex-start; flex-direction: column; padding: 16px 0; }
   .nav { justify-content: flex-start; }
   .brand img { height: 36px; }
   .hero { padding: 58px 0; }
-  .grid, .event, .result-list, .benefit-list, .setup-details { grid-template-columns: 1fr; }
+  .grid, .event, .result-list, .benefit-list, .setup-details,
+  .truck-hero-layout, .spec-grid, .portfolio-grid, .system-grid,
+  .technical-grid { grid-template-columns: 1fr; }
+  .truck-hero-layout { gap: 38px; }
+  .truck-hero-media::after { inset: 10px -10px -10px 10px; }
+  .stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .section-heading { align-items: start; flex-direction: column; gap: 14px; }
+  .build-timeline { grid-template-columns: 1fr; }
+  .build-timeline li { min-height: 0; }
+  .spec-group dl div { grid-template-columns: 1fr; gap: 4px; }
+  .system-card img { height: 280px; }
+  .system-diagram-pair { grid-template-columns: 1fr; }
+  .system-diagram-pair a + a { border-top: 1px solid var(--line); border-left: 0; }
   .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .section { padding: 52px 0; }
   #events { scroll-margin-top: 220px; }
